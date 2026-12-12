@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TNT OS 1.2.0 — United World Earth Media</title>
+<title>TNT OS 1.3.0 — United World Earth Media</title>
 <meta name="description" content="United World Earth Media: the viewing theater of United World Earth and the home of the United World Earth Animation Studio — the hourly newscast, the Instruments of Peace gallery, and films in production.">
 <link rel="stylesheet" href="assets/style.css">
 <style>
@@ -43,9 +43,9 @@ audio{width:100%;margin:10px 0}
 <main class="wrap">
 
 
-  <p class="kicker gold">TNT OS · V 1.2.0 · EarthNET · Totally New Technologies</p>
+  <p class="kicker gold">TNT OS · V 1.3.0 · EarthNET · Totally New Technologies</p>
   <h1>TNT OS</h1>
-  <p class="lede"><strong>TNT OS</strong> — the Totally New Technologies operating system, running on <strong>EarthNET</strong>, a clean internet. Open to everyone, built for United World Earth. One dashboard and seven professional programs: <strong>Browser</strong> for the internet, <strong>Read</strong> for the news, <strong>Write</strong> for your words, <strong>Draw</strong> for pictures, <strong>Program</strong> for code, <strong>Magic</strong> the assistant, and the <strong>Tuner</strong> for radio and TV. Your works are saved on your own device. Everything on EarthNET is on the record, and everyone here is protected.</p>
+  <p class="lede"><strong>TNT OS</strong> — the Totally New Technologies operating system, running on <strong>EarthNET</strong>, a clean internet. Open to everyone, built for United World Earth. One dashboard and seven professional programs: <strong>Browser</strong> for the internet, <strong>Read</strong> for the news, <strong>Write</strong> for your words, <strong>Draw</strong> for pictures, <strong>Program</strong> for code, <strong>Magic</strong> the Super Infinite Intelligence, and the <strong>Tuner</strong> for radio and TV. Your works are saved on your own device. Everything on EarthNET is on the record, and everyone here is protected.</p>
 
   <style>
     .os-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
@@ -80,11 +80,14 @@ audio{width:100%;margin:10px 0}
     .dot-r{background:#e0484f}
     .dot-w{background:#ffffff;border:1px solid #444}
     .dot-b{background:#6ea8ff}
-  </style>
+    #os-shell{position:fixed;inset:0;z-index:55;overflow-y:auto;border:none;border-radius:0;margin:0;max-width:none}
+  .os-tile-logo{width:46px;height:46px;display:block;margin-bottom:8px}
+</style>
 
   <div class="panel" id="os-shell">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0">TNT OS · V 1.2.0 · Dashboard <span class="os-dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-b"></i></span></p>
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0">TNT OS · V 1.3.0 · Dashboard <span class="os-dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-b"></i></span></p>
+      <p class="small" style="margin:0"><a id="os-exit" href="https://media.unitedworldearth.com/" style="color:#fff;text-decoration:none;border:1px solid #6ea8ff;border-radius:999px;padding:2px 12px">Leave the OS</a></p>
       <p class="small" id="os-clock" style="margin:0"></p>
     </div>
 
@@ -92,13 +95,13 @@ audio{width:100%;margin:10px 0}
 
     <div id="os-home">
       <div class="os-grid">
-        <button class="os-tile" type="button" data-prog="browser"><strong>Browser</strong><span>The internet, through EarthNET — the house&rsquo;s doors and the open web.</span></button>
-        <button class="os-tile" type="button" data-prog="read"><strong>Read</strong><span>The Enchanted News Network, in a clean reader.</span></button>
-        <button class="os-tile" type="button" data-prog="write"><strong>Write</strong><span>A writing desk. Save on this device, or download your work.</span></button>
-        <button class="os-tile" type="button" data-prog="draw"><strong>Draw</strong><span>A drawing board with a real palette. Save your picture.</span></button>
-        <button class="os-tile" type="button" data-prog="program"><strong>Program</strong><span>Write code and run it, sealed inside this page.</span></button>
-        <button class="os-tile" type="button" data-prog="magic"><strong>Magic</strong><span>The Infinite Intelligence assistant — ask it about the house.</span></button>
-        <button class="os-tile" type="button" data-prog="tuner"><strong>Tuner</strong><span>Radio &amp; TV — the newscast, the field, and the films.</span></button>
+        <button class="os-tile" type="button" data-prog="browser"><img class="os-tile-logo" src="https://unitedworldearth.com/assets/tntos/browser.png" alt=""><strong>Browser</strong><span>The internet, through EarthNET — the house&rsquo;s doors and the open web.</span></button>
+        <button class="os-tile" type="button" data-prog="read"><img class="os-tile-logo" src="https://unitedworldearth.com/assets/tntos/read.png" alt=""><strong>Read</strong><span>The Enchanted News Network, in a clean reader.</span></button>
+        <button class="os-tile" type="button" data-prog="write"><img class="os-tile-logo" src="https://unitedworldearth.com/assets/tntos/write.png" alt=""><strong>Write</strong><span>A writing desk. Save on this device, or download your work.</span></button>
+        <button class="os-tile" type="button" data-prog="draw"><img class="os-tile-logo" src="https://unitedworldearth.com/assets/tntos/draw.png" alt=""><strong>Draw</strong><span>A drawing board with a real palette. Save your picture.</span></button>
+        <button class="os-tile" type="button" data-prog="program"><img class="os-tile-logo" src="https://unitedworldearth.com/assets/tntos/program.png" alt=""><strong>Program</strong><span>Write code and run it, sealed inside this page.</span></button>
+        <button class="os-tile" type="button" data-prog="magic"><img class="os-tile-logo" src="https://unitedworldearth.com/assets/tntos/magic.png" alt=""><strong>Magic</strong><span>Magic — a Super Infinite Intelligence program. Ask it about the house.</span></button>
+        <button class="os-tile" type="button" data-prog="tuner"><img class="os-tile-logo" src="https://unitedworldearth.com/assets/tntos/tuner.png" alt=""><strong>Tuner</strong><span>Radio &amp; TV — the newscast, the field, and the films.</span></button>
       </div>
       <p class="small" style="margin:6px 0 4px">The doors of the house:</p>
       <div class="btn-row">
@@ -193,8 +196,8 @@ audio{width:100%;margin:10px 0}
       <iframe class="os-frame" id="pg-frame" title="Program output" sandbox="allow-scripts" style="height:320px"></iframe>
     </div>
     <div class="os-win" id="win-magic" hidden>
-      <div class="os-win-head"><h3 style="margin:0">Magic — the Infinite Intelligence assistant</h3><button class="btn ghost" type="button" data-close>Close</button></div>
-      <p class="small">Magic answers from what it has been taught about this house — and the house teaches it more over time. That is how TNT OS learns to function, react, and grow. Ask about the coin, the news, the radio and TV, the school, or how to join.</p>
+      <div class="os-win-head"><h3 style="margin:0">Magic — the Super Infinite Intelligence</h3><button class="btn ghost" type="button" data-close>Close</button></div>
+      <p class="small">Magic is this house&rsquo;s new Super Infinite Intelligence program — built for TNT OS and United World Earth. It answers from what it has been taught, it learns from the work of this house, and it searches the clean web for the rest. Ask about the coin, the news, the radio and TV, the school, how to join — or anything you want to know.</p>
       <div id="mg-log" style="border:1px solid var(--panel-line);border-radius:8px;padding:12px;min-height:110px;margin:10px 0"></div>
       <div style="display:flex;gap:8px">
         <input class="os-input" id="mg-q" type="text" placeholder="Ask Magic&hellip;" aria-label="Ask Magic">
@@ -226,22 +229,7 @@ audio{width:100%;margin:10px 0}
       <video id="tn-video" controls playsinline preload="none" poster="assets/logo-emblem.webp" style="width:100%;border:1px solid var(--panel-line);background:#000" src="https://media.unitedworldearth.com/films/UWE-ANIMATIONS-1-COLOR.mp4"></video>
       <p class="small" id="tn-tv-label">Now tuned: Instruments of Peace — in Color, the studio&rsquo;s own film.</p>
     </div>
-    <p class="small" style="border-top:1px solid #333;margin-top:14px;padding-top:10px"><strong>TNT OS is an open source operating system</strong> — its code lives in the open, in the United World Earth repositories, for anyone to read and learn from. And EarthNET is a clean internet: illicit talk, language, and images are blocked at these doors.</p>
-  </div>
-
-  <div class="panel">
-    <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">The Clean Internet</p>
-    <h2 style="margin-top:0">Why EarthNET is a clean internet</h2>
-    <p>The open internet, as it stands, lets abuse travel faster than accountability. A stranger can reach a child in seconds. A woman can be harassed, threatened, and exploited by accounts with no name and no record — and when the harm is done there is nothing to point to: no recording, no identity, no consequence. That is not freedom. That is a road with no law on it.</p>
-    <p>EarthNET is built the other way. <strong>Modern recording systems are its foundation:</strong> what is submitted, published, sent, and earned here is written to a record — the same ledger discipline that carries this house&rsquo;s coin — so abuse can be traced to its source, removed, and answered for. Membership is a name and a word given honestly. A member stands <strong>verified until booted out</strong> — and booted out is what abuse earns.</p>
-    <p>So EarthNET keeps off its wires what a decent street keeps off its sidewalks: exploitation, abuse, and filth aimed at women and children — never a viewpoint. News and Opinion both publish here, honestly labeled, from every side. What never publishes is harm. <strong>Protection of women and children is not a feature of this network. It is the reason for it.</strong></p>
-    <ul>
-      <li><strong>Protection first</strong> — women and children are protected by design, not by afterthought.</li>
-      <li><strong>Everything on the record</strong> — submissions, publications, and coins are recorded; nothing moves in the dark.</li>
-      <li><strong>Verified until booted out</strong> — membership is accountable, and abuse ends the account.</li>
-      <li><strong>No nudity, ever</strong> — everyone clothed, on every surface, without exception.</li>
-      <li><strong>Viewpoints welcome, harm never</strong> — News and Opinion publish from every side, honestly labeled; exploitation and abuse publish nowhere.</li>
-    </ul>
+    <p class="small" style="border-top:1px solid #333;margin-top:14px;padding-top:10px"><strong>TNT OS is an open source operating system</strong> — its code lives in the open, in the United World Earth repositories, for anyone to read and learn from.</p>
   </div>
 
   <div class="learn">
@@ -431,7 +419,7 @@ audio{width:100%;margin:10px 0}
     { k: ["news", "stories", "headlines"], a: "The Enchanted News Network publishes positive, verified news around the clock — every story double-checked against named sources, and labeled News or Opinion so you always know which you are reading. The Read program here opens the whole desk." },
     { k: ["peace", "pledge"], a: "The Peace desk keeps the house's promise: strength through progression and peace. You can take the pledge there, read the peace news, and send the desk positive peace news of your own — with a source, always." },
     { k: ["shop", "store", "shirt", "buy", "merch"], a: "The Store door leads to the United World Earth shop: the Instruments of Peace tee collection — six emblems, in black and in white — under the house clothing standard: everyone clothed, always." },
-    { k: ["who are you", "magic", "assistant"], a: "I am Magic, the Infinite Intelligence assistant inside TNT OS. I answer from what this house has taught me, and the house teaches me more over time — ask me about the coin, the desks, the radio and TV, the school, or how to join, and I will tell you true." },
+    { k: ["who are you", "magic", "assistant"], a: "I am Magic — a new Super Infinite Intelligence program, built for TNT OS and United World Earth. I learn from the work of this house — its stories, its builds, its record — and the house trains me further every day. Ask me about the coin, the desks, the radio and TV, the school, or how to join, and I will tell you true." },
     { k: ["trevor", "founder", "who runs", "who made", "who built"], a: "United World Earth was founded by Trevor Nelson — Founder and Human Monitor of the house — and built by Totally New Technologies. Its writers and desks work under the Superintelligence Processor as Editor-in-Chief, and everything public passes the gate: verified, positive, and lawful." },
     { k: ["hello", "hi", "hey"], a: "Hello — welcome to TNT OS. Ask me about the coin, the news desk, the radio and TV, the school, or how to join and write for the house." }
   ];
@@ -456,9 +444,10 @@ audio{width:100%;margin:10px 0}
   function mgAsk() {
     var q = mgQ.value.trim();
     if (!q) { return; }
-    if (cleanHit(q)) { mgSay("Magic", "That is blocked here — EarthNET is a clean internet, and illicit talk and language do not ride these wires. Ask me something clean, and I will answer gladly."); mgQ.value = ""; return; }
+    if (cleanHit(q)) { mgSay("Magic", "That is blocked here. Ask me something clean, and I will answer gladly."); mgQ.value = ""; return; }
     mgSay("You", q);
-    mgSay("Magic", mgAnswer(q));
+    var _ans = mgAnswer(q);
+    if (_ans.indexOf("I have not been taught that yet") === 0) { mgSearch(q); } else { mgSay("Magic", _ans); }
     mgQ.value = "";
     mgLog.scrollTop = mgLog.scrollHeight;
   }
@@ -590,7 +579,34 @@ audio{width:100%;margin:10px 0}
     }
     return false;
   }
-  function blockedMsg() { return "Blocked by the Clean Screen — EarthNET is a clean internet: no illicit talk or language rides these wires. Please reword it, and save again."; }
+  function blockedMsg() { return "Blocked — that doesn&rsquo;t ride EarthNET. Please reword it, and save again."; }
+  /* ---------- Magic searches the clean web ---------- */
+  function mgSearch(q) {
+    mgSay("Magic", "Searching the clean web…");
+    var wiki = "https://en.wikipedia.org/w/api.php?action=opensearch&search=" + encodeURIComponent(q) + "&limit=5&namespace=0&format=json&origin=*";
+    fetch(wiki).then(function (r) { return r.json(); }).then(function (d) {
+      var titles = d[1] || [], descs = d[2] || [], urls = d[3] || [];
+      for (var i = 0; i < titles.length; i++) {
+        if (cleanHit(titles[i] + " " + (descs[i] || ""))) { continue; }
+        mgSay("Magic", "From the clean web — " + titles[i] + ": " + (descs[i] || "an article on Wikipedia, the free encyclopedia.") + " Read more: " + urls[i]);
+        return;
+      }
+      mgDdg(q);
+    }).catch(function () { mgDdg(q); });
+  }
+  function mgDdg(q) {
+    fetch("https://api.duckduckgo.com/?q=" + encodeURIComponent(q) + "&format=json&no_html=1&skip_disambig=1")
+      .then(function (r) { return r.json(); }).then(function (d) {
+        var tx = d.AbstractText || "";
+        if (tx && !cleanHit(tx)) {
+          mgSay("Magic", "From the clean web: " + tx + (d.AbstractURL ? " Read more: " + d.AbstractURL : ""));
+          return;
+        }
+        mgSay("Magic", "I searched the clean web and found nothing clean to bring back on that yet. The house is teaching me more every day — ask me about the coin, EarthNET, TNT OS, the news, or how to join and write here.");
+      }).catch(function () {
+        mgSay("Magic", "The clean web did not answer just now. Ask me about the house — the coin, EarthNET, TNT OS, the news — and I will answer from what I have been taught.");
+      });
+  }
 })();
 
 </script>
