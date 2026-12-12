@@ -517,3 +517,24 @@ body.uwe-light .bub-tab.is-on{background:#0b0b0b;color:#f7f7f7}
   .uwe-bubble{animation:none}
   .uwe-bubble-emblem{animation:none}
 }
+
+/* ---------- the network TV (Trevor, Dec 12, 2026) ----------
+   The screen freezes at the top of the page; a simple remote
+   rides the bottom of the screen: a TV / RADIO toggle, channel
+   flick buttons, and play. */
+.tv-stage{position:sticky;top:0;z-index:40;background:#000;border:1px solid var(--panel-line);margin:0 0 18px}
+#tv-video,#tv-slide{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#000;border:0}
+.tv-now{margin:0;padding:8px 12px;font-size:13px;letter-spacing:.06em;color:var(--ink-soft);background:var(--bg-2);border-top:1px solid var(--panel-line)}
+#tv-remote{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px;background:rgba(6,9,12,.96);border-top:1px solid var(--panel-line)}
+#tv-remote button{background:var(--panel);color:var(--ink);border:1px solid var(--panel-line);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer}
+#tv-remote button:hover{border-color:var(--gold)}
+#tv-remote .rm-toggle{display:flex}
+#tv-remote .rm-toggle button{border-radius:0}
+#tv-remote .rm-toggle button:first-child{border-radius:999px 0 0 999px}
+#tv-remote .rm-toggle button:last-child{border-radius:0 999px 999px 0}
+#tv-remote .rm-toggle button.is-on{background:var(--gold);color:#000;border-color:var(--gold)}
+#rm-read{font-size:13px;letter-spacing:.1em;color:var(--gold-deep);min-width:180px;text-align:center}
+body{padding-bottom:72px}
+@media (prefers-reduced-motion: reduce){
+  .tv-stage{position:static}
+}
