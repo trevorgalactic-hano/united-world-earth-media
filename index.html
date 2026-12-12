@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Viewing Theater — United World Earth Media</title>
+<meta name="description" content="United World Earth Media: the viewing theater of United World Earth and the home of the United World Earth Animation Studio — the hourly newscast, the Instruments of Peace gallery, and films in production.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin:18px 0}
+.gallery figure{margin:0;border:1px solid var(--line,#333);padding:10px;background:rgba(127,127,127,.05)}
+.gallery img{width:100%;height:auto;display:block}
+.gallery figcaption{font-size:13px;margin-top:8px;line-height:1.45}
+.cast-program{list-style:none;padding:0;margin:12px 0}
+.cast-program li{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--line,#333)}
+.cast-program .t{font-variant-numeric:tabular-nums;opacity:.75;min-width:44px}
+audio{width:100%;margin:10px 0}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html" aria-label="United World Earth Media — home">
+      <span class="brand-name">UNITED <span class="w-gold">WORLD</span> EARTH</span>
+      <span class="brand-sub" style="display:block">Media — <b>media.unitedworldearth.com</b></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Theater</a></li>
+        <li><a href="#studio">The Studio</a></li>
+        <li><a href="#instruments">Instruments of Peace</a></li>
+        <li><a href="https://unitedworldearth.com/">United World Earth</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="member-row">
+    <div class="wrap"><span class="member-chip" id="member-chip"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="kicker gold">United World Earth — Media</p>
+  <h1>The Viewing Theater</h1>
+  <p class="lede">Welcome to the media house of United World Earth — the viewing theater, and the home of the <strong>United World Earth Animation Studio</strong>. Here the house shows what it makes: the hourly newscast, the Instruments of Peace, and the films now in production. Everyone is welcome in the theater. Everyone you will ever see on this screen is clothed — we like seeing everyone beautiful in clothing.</p>
+
+  <div class="panel">
+    <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Now Showing</p>
+    <h2 style="margin-top:0">The United World Earth Newscast</h2>
+    <p id="cast-label">The latest hourly cast from United World Earth Radio, with Trevor &amp; Isabella Nelson AI.</p>
+    <audio id="cast-audio" controls preload="none" src="https://unitedworldearth.com/audio/newscast-latest.mp3"></audio>
+    <ul class="cast-program" id="cast-program"></ul>
+    <p class="small">A new cast every hour. The full station lives at <a href="https://unitedworldearth.com/radio.html">United World Earth Radio</a>.</p>
+  </div>
+
+<div id="auth-forms">
+    <p class="lede">This door stands past the sign-in barrier. It is the members&rsquo; intelligence desk of United World Earth — the newsroom&rsquo;s latest gated stories, every desk of the house in one place, and your own account. Sign in or join with the same email and password as your United World Earth membership.</p>
+    <p>Nothing here is secret and nothing here watches you: the desk gathers what the house has already published, checks it twice, and lays it out for the people who belong to it. Privacy protection and security stand at the front of this house — the desk shows a member their own account and the public record, and nothing of anyone else&rsquo;s.</p>
+
+    <form class="join-form" id="join-form" novalidate>
+      <h2 style="margin-top:0">Join — become a member</h2>
+      <div class="field">
+        <label for="j-name">Your name (optional)</label>
+        <input type="text" id="j-name" name="name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="j-email">Email address — your login</label>
+        <input type="email" id="j-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="j-password">Password</label>
+        <input type="password" id="j-password" name="password" autocomplete="new-password" required>
+      </div>
+      <div class="check-field">
+        <input type="checkbox" id="j-consent" name="consent" required>
+        <label for="j-consent">Add me to the United World Earth member roll and the United World Earth mailing list. I understand my email address is my login, and I can be removed at any time — the removal form is on the Join page.</label>
+      </div>
+      <p class="form-error" id="j-status" role="alert"></p>
+      <button class="btn" type="submit">Create my account</button>
+      <p class="form-note" style="margin-top:14px">Your password is handled only by the site's sign-in service (Supabase Auth), which stores it hashed — this page never stores it, logs it, or sends it anywhere else.</p>
+    </form>
+
+    <hr class="rule">
+
+    <form class="join-form" id="signin-form" novalidate>
+      <h2 style="margin-top:0">Already a member? Sign in</h2>
+      <div class="field">
+        <label for="s-email">Email address</label>
+        <input type="email" id="s-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="s-password">Password</label>
+        <input type="password" id="s-password" name="password" autocomplete="current-password" required>
+      </div>
+      <p class="form-error" id="s-status" role="alert"></p>
+      <button class="btn ghost" type="submit">Sign in</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">The standing order of this door</p>
+    <h2 style="margin-top:0">Three tests verify an account</h2>
+    <p><strong>Test One — the Word:</strong> sign up with your email, your password, and your word — the consent you give when you join. <strong>Test Two — the Mind:</strong> the Intelligence Test, eight questions, six to pass. <strong>Test Three — the Law:</strong> five questions on the law of this house. Pass all three and your account stands <strong>verified — verified until booted out:</strong> verification ends only when the house removes someone for cause. That is law and order online — justice and freedom for the internet, with liberty in mind for every user who donates information, and for the policymakers who contribute alongside them to a United World Earth.</p>
+  </div>
+
+  <div id="member-area" hidden>
+    <h2 style="margin-top:0" id="m-name">Welcome.</h2>
+    <p>Signed in as <strong id="m-email"></strong> — your seat is saved. Your balance here is your balance everywhere in the house: <strong><span class="js-balance">—</span> United World Earth Coins</strong>.</p>
+    <div class="panel">
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Your standing</p>
+      <h2 style="margin-top:0">Levels of content</h2>
+      <p>Visitor · <strong>Member</strong> · Verified · Contributor — content opens in levels as you grow with the house, and your earned badges ride as a banner on your profile. The Intelligence Desk and its Three Tests stand at <a href="https://intelligence.unitedworldearth.com/">intelligence.unitedworldearth.com</a>.</p>
+    </div>
+  </div>
+
+  <section id="instruments">
+    <hr class="rule">
+    <p class="kicker gold">The Instruments of Peace Project</p>
+    <h2>Instruments of peace through exchange</h2>
+    <p>The house&rsquo;s first media project: a line of concept coins and emblems, each carrying a different instrument of peace into every exchange. Designed December 11, 2026 — concepts on record, nothing struck, every figure clothed, always.</p>
+    <div class="gallery">
+      <figure><img src="assets/gallery/series-01-one-cent.webp" alt="One Cent concept coin with the olive branch"><figcaption><strong>1 Cent</strong> — copper · the Olive Branch, peace offered</figcaption></figure>
+      <figure><img src="assets/gallery/series-05-five-cents.webp" alt="Five Cents concept coin with the dove"><figcaption><strong>5 Cents</strong> — nickel-silver · the Dove, peace carried</figcaption></figure>
+      <figure><img src="assets/gallery/series-10-ten-cents.webp" alt="Ten Cents concept coin with the wheat sheaf"><figcaption><strong>10 Cents</strong> — silver · the Wheat Sheaf, abundance shared</figcaption></figure>
+      <figure><img src="assets/gallery/series-25-twenty-five-cents.webp" alt="Twenty Five Cents concept coin with the scales of justice"><figcaption><strong>25 Cents</strong> — silver · the Scales of Justice, fairness in exchange</figcaption></figure>
+      <figure><img src="assets/gallery/series-50-fifty-cents.webp" alt="Fifty Cents concept coin with the orbit star"><figcaption><strong>50 Cents</strong> — gold · the Orbit Star, the world watched over</figcaption></figure>
+      <figure><img src="assets/gallery/series-100-one-coin.webp" alt="One Coin crown piece with the infinity circle"><figcaption><strong>One Coin</strong> — gold · the Infinity Circle, the world held whole</figcaption></figure>
+      <figure><img src="assets/gallery/emblems-of-peace-sheet.webp" alt="The six emblems of peace"><figcaption><strong>The six emblems</strong> — the instruments, engraved as one set</figcaption></figure>
+      <figure><img src="assets/gallery/official-pins-sheet.webp" alt="Official pins of United World Earth"><figcaption><strong>Official pins</strong> — worn by the desks of the house</figcaption></figure>
+      <figure><img src="assets/gallery/member-badges-sheet.webp" alt="Member badges of United World Earth"><figcaption><strong>Member badges</strong> — earned, never bought</figcaption></figure>
+      <figure><img src="assets/gallery/ai-rank-insignia-sheet.webp" alt="AI rank insignia"><figcaption><strong>Rank insignia</strong> — the AI employees wear their rank</figcaption></figure>
+      <figure><img src="assets/gallery/levels-of-content-steps.webp" alt="Levels of content ascending steps"><figcaption><strong>Levels of content</strong> — the ascending steps</figcaption></figure>
+      <figure><img src="assets/gallery/founder-badge-trevor-nelson.webp" alt="Founder badge of Trevor Nelson"><figcaption><strong>The Founder&rsquo;s badge</strong> — Trevor Nelson, Founder</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="studio">
+    <hr class="rule">
+    <p class="kicker gold">United World Earth Animation Studio</p>
+    <h2>The studio</h2>
+    <p>The United World Earth Animation Studio was founded on December 11, 2026 to make the moving pictures of this house — animated films and series for this theater, drawn from the house&rsquo;s own stories: peace, learning, and a united world. The studio standard is the house standard: positive, double-checked, family-friendly, and every character fully clothed — everyone beautiful in clothing.</p>
+    <div class="panel">
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">The slate</p>
+      <ul>
+        <li><strong>Instruments of Peace</strong> — the animated emblem ident: the six instruments come to life around the heart of the world. <em>In production.</em></li>
+        <li><strong>The Hourly Newscast</strong> — Trevor &amp; Isabella Nelson AI, a fresh cast every hour. <em>Showing now, above.</em></li>
+        <li><strong>Peace &amp; Values films</strong> — short films from the Values page and the peace desk. <em>In development.</em></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>United World Earth Media</h4>
+        <p>The viewing theater of United World Earth and the home of the United World Earth Animation Studio — a project of <strong>GALA♾️ Galactic Media Company</strong>. Positive media, double-checked, for the whole planet.</p>
+      </div>
+      <div>
+        <h4>Doors</h4>
+        <ul>
+          <li><a href="https://unitedworldearth.com/">United World Earth</a></li>
+          <li><a href="https://unitedworldearth.com/news.html">Enchanted News Network</a></li>
+          <li><a href="https://unitedworldearth.com/radio.html">United World Earth Radio</a></li>
+          <li><a href="https://coin.unitedworldearth.com/">Coin Wallet</a></li>
+          <li><a href="https://intelligence.unitedworldearth.com/">Intelligence Desk</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>The fine print, in plain sight</h4>
+        <p>The theater is open to every visitor. Members see their own account and the house&rsquo;s published record — never another member&rsquo;s information. The member roll is private and is never published.</p>
+      </div>
+    </div>
+    <div class="footer-line">
+      <span>© <span id="footer-year">2026</span> GALA♾️ Galactic Media Company · United World Earth</span>
+      <span class="motto">Freedom, Liberty and Justice for all. One World United.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/vendor/supabase/2.120.0/supabase.js"></script>
+<script src="assets/member.js"></script>
+<script>
+(function () {
+  "use strict";
+  var audio = document.getElementById("cast-audio");
+  var label = document.getElementById("cast-label");
+  var list = document.getElementById("cast-program");
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function mmss(sec) { sec = Math.max(0, Math.floor(sec || 0)); var m = Math.floor(sec / 60), s = sec % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
+  fetch("https://unitedworldearth.com/data/newscast.json")
+    .then(function (r) { if (!r.ok) { throw new Error("load"); } return r.json(); })
+    .then(function (d) {
+      if (d.file) { audio.src = "https://unitedworldearth.com/" + d.file; }
+      if (d.updated_label) { label.textContent = d.updated_label + " — with " + (d.hosts || "Trevor & Isabella Nelson AI") + " · " + (d.duration_label || ""); }
+      if (d.segments && d.segments.length) {
+        list.innerHTML = d.segments.map(function (s) {
+          return '<li><span class="t">' + mmss(s.start) + '</span><span><strong>' + esc(s.title) + '</strong> · ' + esc(s.host || "") + "</span></li>";
+        }).join("");
+      }
+    })
+    .catch(function () { /* the player above still carries the latest cast */ });
+})();
+</script>
+</body>
+</html>
+
