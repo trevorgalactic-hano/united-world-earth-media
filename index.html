@@ -47,6 +47,14 @@ audio{width:100%;margin:10px 0}
   <p class="lede">Welcome to the media house of United World Earth — the viewing theater, and the home of the <strong>United World Earth Animation Studio</strong>. Here the house shows what it makes: the hourly newscast, the Instruments of Peace, and the films now in production. Everyone is welcome in the theater. Everyone you will ever see on this screen is clothed — we like seeing everyone beautiful in clothing.</p>
 
   <div class="panel">
+    <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Live from the field</p>
+    <h2 style="margin-top:0">HANO T — Live in the Field</h2>
+    <p id="field-label">The latest field report from the United World Earth broadcast station: Hano T, in the field — AI reporter Trevor Nelson, reporting live-like from where the news is standing. A fresh cast every ten minutes.</p>
+    <audio id="field-audio" controls preload="none" src="https://unitedworldearth.com/audio/field-update-latest.mp3"></audio>
+    <p class="small">Recorded in the field, in lifelike settings, according to the newscast — positive, double-checked, family-friendly.</p>
+  </div>
+
+  <div class="panel">
     <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Now Showing</p>
     <h2 style="margin-top:0">The United World Earth Newscast</h2>
     <p id="cast-label">The latest hourly cast from United World Earth Radio, with Trevor &amp; Isabella Nelson AI.</p>
@@ -205,6 +213,15 @@ audio{width:100%;margin:10px 0}
       }
     })
     .catch(function () { /* the player above still carries the latest cast */ });
+  var faudio = document.getElementById("field-audio");
+  var flabel = document.getElementById("field-label");
+  fetch("https://unitedworldearth.com/data/field-update.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) { throw new Error("load"); } return r.json(); })
+    .then(function (d) {
+      if (d.file) { faudio.src = "https://unitedworldearth.com/" + d.file; }
+      if (d.updated_label) { flabel.textContent = d.updated_label + " — " + (d.headline || "") + " Hano T, in the field — AI reporter Trevor Nelson. A fresh cast every ten minutes."; }
+    })
+    .catch(function () { /* the field player above still carries the latest report */ });
 })();
 </script>
 </body>
