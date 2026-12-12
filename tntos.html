@@ -43,7 +43,7 @@ audio{width:100%;margin:10px 0}
 <main class="wrap">
 
 
-  <p class="kicker gold">TNT OS · V 1.4.0 · EarthNET · Totally New Technologies</p>
+  <p class="kicker gold">TNT OS · V 1.4.1 · EarthNET · Totally New Technologies</p>
   <h1>TNT OS</h1>
   <p class="lede"><strong>TNT OS</strong> — the Totally New Technologies operating system, running on <strong>EarthNET</strong>, a clean internet. Open to everyone, built for United World Earth. One dashboard and seven professional programs: <strong>Browser</strong> for the internet, <strong>Read</strong> for the news, <strong>Write</strong> for your words, <strong>Draw</strong> for pictures, <strong>Program</strong> for code, <strong>Magic</strong> the Super Infinite Intelligence, and the <strong>Tuner</strong> for radio and TV. Your works are saved on your own device. Everything on EarthNET is on the record, and everyone here is protected.</p>
 
@@ -59,8 +59,8 @@ audio{width:100%;margin:10px 0}
     .os-input{width:100%;padding:10px;border:1px solid var(--panel-line);background:var(--bg-2);color:var(--ink);border-radius:8px;font:inherit}
     .os-area{width:100%;min-height:260px;padding:12px;border:1px solid var(--panel-line);background:var(--bg-2);color:var(--ink);border-radius:8px;font:inherit}
     .os-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
-    .swatch{width:34px;height:34px;border-radius:50%;border:2px solid var(--panel-line);cursor:pointer;padding:0}
-    .swatch.is-on{border-color:var(--gold)}
+    .swatch{width:34px;height:34px;border-radius:50%;border:2px solid var(--panel-line);cursor:pointer;padding:0;touch-action:none;-webkit-tap-highlight-color:transparent}
+    .swatch.is-on{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold);transform:scale(1.12)}
     #dw-canvas{width:100%;background:#ffffff;border:1px solid var(--panel-line);border-radius:8px;touch-action:none}
     .story-link{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--panel-line);color:var(--ink);padding:10px 4px;cursor:pointer;font:inherit}
     .story-link:hover{color:var(--gold-deep)}
@@ -113,7 +113,7 @@ audio{width:100%;margin:10px 0}
         </div>
       </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px">
-      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0">TNT OS · V 1.4.0 · Dashboard <span class="os-dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-b"></i></span></p>
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0">TNT OS · V 1.4.1 · Dashboard <span class="os-dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-b"></i></span></p>
       <p class="small" style="margin:0"><a id="os-exit" href="https://media.unitedworldearth.com/" style="color:#fff;text-decoration:none;border:1px solid #6ea8ff;border-radius:999px;padding:2px 12px">Leave the OS</a></p>
       <p class="small" id="os-clock" style="margin:0"></p>
     </div>
@@ -205,6 +205,7 @@ audio{width:100%;margin:10px 0}
         <button class="swatch" type="button" data-color="#c9a227" style="background:#c9a227" aria-label="Gold"></button>
         <button class="swatch" type="button" data-color="#39d5e8" style="background:#39d5e8" aria-label="Cyan"></button>
         <button class="swatch" type="button" data-color="#2e7d32" style="background:#2e7d32" aria-label="Green"></button>
+        <span class="small" id="dw-colorname" role="status">Color: Black</span>
         <label class="small">Brush <input type="range" id="dw-size" min="1" max="40" value="5"></label>
         <button class="btn ghost" type="button" id="dw-erase">Eraser</button>
         <button class="btn ghost" type="button" id="dw-clear">Clear</button>
@@ -503,7 +504,7 @@ audio{width:100%;margin:10px 0}
     var r = canvas.getBoundingClientRect();
     return { x: (ev.clientX - r.left) * canvas.width / r.width, y: (ev.clientY - r.top) * canvas.height / r.height };
   }
-  canvas.addEventListener("pointerdown", function (ev) { drawing = true; var p = pos(ev); lastX = p.x; lastY = p.y; canvas.setPointerCapture(ev.pointerId); });
+  canvas.addEventListener("pointerdown", function (ev) { drawing = true; var p = pos(ev); lastX = p.x; lastY = p.y; try { canvas.setPointerCapture(ev.pointerId); } catch (e) {} ctx.strokeStyle = color; ctx.lineWidth = parseInt($("dw-size").value, 10) || 5; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 0.01, p.y + 0.01); ctx.stroke(); });
   canvas.addEventListener("pointermove", function (ev) {
     if (!drawing) { return; }
     var p = pos(ev);
@@ -512,14 +513,18 @@ audio{width:100%;margin:10px 0}
     lastX = p.x; lastY = p.y;
   });
   ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) { canvas.addEventListener(t, function () { drawing = false; }); });
+  function dwSelect(b) {
+    color = b.getAttribute("data-color");
+    document.querySelectorAll("[data-color]").forEach(function (x) { x.classList.remove("is-on"); });
+    b.classList.add("is-on");
+    var nm = $("dw-colorname");
+    if (nm) { nm.textContent = "Color: " + (b.getAttribute("aria-label") || color); }
+  }
   document.querySelectorAll("[data-color]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      color = b.getAttribute("data-color");
-      document.querySelectorAll("[data-color]").forEach(function (x) { x.classList.remove("is-on"); });
-      b.classList.add("is-on");
-    });
+    b.addEventListener("pointerup", function (ev) { ev.preventDefault(); dwSelect(b); });
+    b.addEventListener("click", function () { dwSelect(b); });
   });
-  $("dw-erase").addEventListener("click", function () { color = "#ffffff"; document.querySelectorAll("[data-color]").forEach(function (x) { x.classList.remove("is-on"); }); });
+  $("dw-erase").addEventListener("click", function () { color = "#ffffff"; document.querySelectorAll("[data-color]").forEach(function (x) { x.classList.remove("is-on"); }); var nm = $("dw-colorname"); if (nm) { nm.textContent = "Eraser (paints the paper back)"; } });
   $("dw-clear").addEventListener("click", function () { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height); });
   $("dw-save").addEventListener("click", function () { this.href = canvas.toDataURL("image/png"); });
 
