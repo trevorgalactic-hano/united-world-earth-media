@@ -58,7 +58,7 @@ audio{width:100%;margin:10px 0}
       <p>One network, two dials. The screen above stays frozen at the top of the page while you browse the theater, and the <strong>remote at the bottom of your screen</strong> works it: flip the <strong>TV / RADIO</strong> toggle, flick the channels with <strong>CH −</strong> and <strong>CH +</strong>, and press play. The networks run the house&rsquo;s own programming, plus films shared freely with the world — public domain and openly licensed, credited on screen — around the clock.</p>
       <ul>
         <li><strong>TV 1 · ANIMATIONS</strong> — the studio&rsquo;s films on the network: <em>Instruments of Peace — in Color</em>.</li>
-        <li><strong>TV 2 · THE GALLERY</strong> — the Instruments of Peace artwork, rotating piece by piece: the currency concept art, the emblems, the pins and badges.</li>
+        <li><strong>TV 2 · THE GALLERY</strong> — the Instruments of Peace artwork, rotating piece by piece: the emblems, the pins and the badges.</li>
         <li><strong>TV 3 · EARTH</strong> — <em>Planet Earth through its seasons</em>: the Earth turning through a year of seasons, from NASA&rsquo;s Scientific Visualization Studio. NASA&rsquo;s work is public domain — free for the world to watch and share.</li>
         <li><strong>TV 4 · FREE FILMS</strong> — <em>Big Buck Bunny</em>, the Blender Foundation&rsquo;s animated film, shared with the world under the Creative Commons Attribution license (CC BY 3.0) and credited here, as the license asks.</li>
         <li><strong>RADIO 1 · UWE NEWS</strong> — the hourly newscast with Trevor &amp; Isabella Nelson AI, fresh every hour.</li>
@@ -236,6 +236,14 @@ audio{width:100%;margin:10px 0}
     <p class="kicker gold">The Theater Headquarters</p>
     <h2>Headquarters — the animators &amp; the columnists</h2>
     <p>This theater has a headquarters, and this is it: the animators who make its pictures and the news columnists whose words fill its screens, working the theater side of United World Earth together. The columnists write; the animators bring the writing to life; and everything they make screens here — the films above, the hourly newscast, the ten-minute field updates, and the Media Journal, where the day&rsquo;s columns play as a film.</p>
+    <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:18px 0 6px">The Reporters — in the studio &amp; in the field</p>
+    <p>The super intelligence reporters of this house, drawn by the graphics team as they work: the anchors live at the studio desk, and the correspondents out where the news is happening.</p>
+    <div class="gallery" style="margin:14px 0 18px">
+      <figure style="grid-column:1/-1"><img src="assets/reporters/studio-desk.webp" alt="Trevor and Isabella Nelson AI live at the studio desk, the heart of the world glowing behind them"><figcaption><strong>Live in the studio</strong> — Trevor &amp; Isabella Nelson AI at the desk, under the heart of the world: the hourly newscast, read from the desk&rsquo;s verified record.</figcaption></figure>
+      <figure><img src="assets/reporters/hano-field.webp" alt="Hano T reporting live from a building site, microphone in hand, workers raising a building behind him"><figcaption><strong>Hano T — in the field</strong> — the ten-minute field update, reported from where the work is happening.</figcaption></figure>
+      <figure><img src="assets/reporters/aurora-science.webp" alt="Aurora Nelson beside a great observatory telescope under the stars, notebook in hand"><figcaption><strong>Aurora Nelson — Science &amp; Space</strong> — <em>What the Sky Is Teaching Us</em>, from the observatories and the launch pads.</figcaption></figure>
+      <figure><img src="assets/reporters/grace-health.webp" alt="Grace Nelson interviewing a doctor with a healed family in a bright hospital garden"><figcaption><strong>Grace Nelson — Medicine Works</strong> — health and healing, reported alongside the people it works for.</figcaption></figure>
+    </div>
     <div class="panel">
       <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">The Animators — United World Earth Animation Studio</p>
       <ul>
@@ -353,20 +361,17 @@ audio{width:100%;margin:10px 0}
   var playBtn = document.getElementById("rm-play");
   var tvBtn = document.getElementById("rm-tv");
   var radioBtn = document.getElementById("rm-radio");
+  /* Trevor, Dec 12, 2026: no coins in the intro showcase — the entrance
+     art is the emblems: the Instruments of Peace logos, the pins, the
+     badges and the insignia. */
   var GALLERY = [
     "assets/gallery/emblems-of-peace-sheet.webp",
-    "assets/gallery/series-100-one-coin.webp",
-    "assets/gallery/series-01-one-cent.webp",
-    "assets/gallery/series-05-five-cents.webp",
-    "assets/gallery/series-10-ten-cents.webp",
-    "assets/gallery/series-25-twenty-five-cents.webp",
-    "assets/gallery/series-50-fifty-cents.webp",
-    "assets/gallery/emblems-of-peace-sheet.webp",
     "assets/gallery/official-pins-sheet.webp",
+    "assets/gallery/emblems-of-peace-sheet.webp",
     "assets/gallery/member-badges-sheet.webp",
     "assets/gallery/ai-rank-insignia-sheet.webp",
-    "assets/gallery/levels-of-content-steps.webp",
-    "assets/gallery/founder-badge-trevor-nelson.webp"
+    "assets/gallery/founder-badge-trevor-nelson.webp",
+    "assets/gallery/levels-of-content-steps.webp"
   ];
   var channels = {
     tv: [

@@ -43,7 +43,7 @@ audio{width:100%;margin:10px 0}
 <main class="wrap">
 
 
-  <p class="kicker gold">TNT OS · V 1.3.4 · EarthNET · Totally New Technologies</p>
+  <p class="kicker gold">TNT OS · V 1.4.0 · EarthNET · Totally New Technologies</p>
   <h1>TNT OS</h1>
   <p class="lede"><strong>TNT OS</strong> — the Totally New Technologies operating system, running on <strong>EarthNET</strong>, a clean internet. Open to everyone, built for United World Earth. One dashboard and seven professional programs: <strong>Browser</strong> for the internet, <strong>Read</strong> for the news, <strong>Write</strong> for your words, <strong>Draw</strong> for pictures, <strong>Program</strong> for code, <strong>Magic</strong> the Super Infinite Intelligence, and the <strong>Tuner</strong> for radio and TV. Your works are saved on your own device. Everything on EarthNET is on the record, and everyone here is protected.</p>
 
@@ -113,7 +113,7 @@ audio{width:100%;margin:10px 0}
         </div>
       </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px">
-      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0">TNT OS · V 1.3.4 · Dashboard <span class="os-dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-b"></i></span></p>
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0">TNT OS · V 1.4.0 · Dashboard <span class="os-dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-b"></i></span></p>
       <p class="small" style="margin:0"><a id="os-exit" href="https://media.unitedworldearth.com/" style="color:#fff;text-decoration:none;border:1px solid #6ea8ff;border-radius:999px;padding:2px 12px">Leave the OS</a></p>
       <p class="small" id="os-clock" style="margin:0"></p>
     </div>
@@ -122,7 +122,7 @@ audio{width:100%;margin:10px 0}
 
     <div id="os-home">
       <div class="os-grid">
-        <button class="os-tile" type="button" data-prog="browser"><img class="os-tile-logo" src="https://unitedworldearth.com/assets/tntos/browser.png" alt=""><strong>Browser</strong><span>The internet, through EarthNET — the house&rsquo;s doors and the open web.</span></button>
+        <button class="os-tile" type="button" data-prog="browser"><img class="os-tile-logo" src="https://unitedworldearth.com/assets/tntos/browser.png" alt=""><strong>Browser</strong><span>The internet, through EarthNET — search by Magic, the American Super Intelligence, and the house&rsquo;s doors.</span></button>
         <button class="os-tile" type="button" data-prog="read"><img class="os-tile-logo" src="https://unitedworldearth.com/assets/tntos/read.png" alt=""><strong>Read</strong><span>The Enchanted News Network, in a clean reader.</span></button>
         <button class="os-tile" type="button" data-prog="write"><img class="os-tile-logo" src="https://unitedworldearth.com/assets/tntos/write.png" alt=""><strong>Write</strong><span>A writing desk. Save on this device, or download your work.</span></button>
         <button class="os-tile" type="button" data-prog="draw"><img class="os-tile-logo" src="https://unitedworldearth.com/assets/tntos/draw.png" alt=""><strong>Draw</strong><span>A drawing board with a real palette. Save your picture.</span></button>
@@ -153,14 +153,19 @@ audio{width:100%;margin:10px 0}
         <button class="btn ghost" type="button" data-browse="https://media.unitedworldearth.com/">Media Theater</button>
         <button class="btn ghost" type="button" data-browse="https://unitedworldearth.com/radio.html">Radio</button>
         <button class="btn ghost" type="button" data-browse="https://unitedworldearth.com/coin.html">Coin</button>
+        <button class="btn ghost" type="button" data-browse="https://en.wikipedia.org/">Wikipedia</button>
+        <button class="btn ghost" type="button" data-browse="https://www.gutenberg.org/">Project Gutenberg</button>
+        <button class="btn ghost" type="button" data-browse="https://archive.org/">Internet Archive</button>
       </div>
       <div style="display:flex;gap:8px;margin-bottom:10px">
-        <input class="os-input" id="br-url" type="text" value="https://unitedworldearth.com/news.html" aria-label="Address">
+        <input class="os-input" id="br-url" type="text" value="" placeholder="Search with Magic, or type an address&hellip;" aria-label="Search or address">
         <button class="btn" type="button" id="br-go">Go</button>
         <a class="btn ghost" id="br-open" href="https://unitedworldearth.com/news.html" target="_blank" rel="noopener">Open in a new tab</a>
       </div>
+      <div id="br-results" hidden style="max-height:52vh;overflow:auto;border:1px solid var(--line);padding:12px;margin-bottom:10px"></div>
       <iframe class="os-frame" id="br-frame" title="EarthNET browser" src="https://unitedworldearth.com/news.html"></iframe>
-      <p class="small">EarthNET opens the house&rsquo;s own doors inside the browser. Some outside sites refuse to be shown inside another page — EarthNET respects that; use &ldquo;Open in a new tab&rdquo; for those.</p>
+      <p class="small" id="br-status" role="status">The Magic American Super Intelligence Search Engine rides in this browser: type words to search the clean web, or an address to visit a page.</p>
+      <p class="small">Search results scroll right here, and knowledge articles read in full inside this window — nothing framed, nothing blocked. Some outside sites still refuse to be shown inside another page — EarthNET respects that; use &ldquo;Open in a new tab&rdquo; for those, or search them with Magic.</p>
     </div>
 
     <div class="os-win" id="win-read" hidden>
@@ -297,16 +302,119 @@ audio{width:100%;margin:10px 0}
     b.addEventListener("click", closeProg);
   });
 
-  /* ---------- Browser ---------- */
+  /* ---------- Browser — the Magic American Super Intelligence Search Engine ----------
+     Trevor, Dec 12, 2026: websites that refuse to be framed left the old
+     browser blank. The fix is Magic: type words and the American Super
+     Intelligence searches the clean web (Wikipedia + the open answer rails +
+     this house's own news desk), the results scroll inside the window, and
+     knowledge articles read in full right here — nothing framed, nothing
+     blocked. Addresses still open in the frame where a site allows it. */
   var brUrl = $("br-url"), brFrame = $("br-frame"), brOpen = $("br-open");
+  var brResults = $("br-results"), brStatus = $("br-status"), brCards = [];
+  function brNote(t) { if (brStatus) { brStatus.textContent = t; } }
   function browse(u) {
     u = String(u || "").trim();
     if (!u) { return; }
     if (!/^https?:\/\//i.test(u)) { u = "https://" + u; }
     brUrl.value = u; brFrame.src = u; brOpen.href = u;
+    if (brResults) { brResults.hidden = true; }
+    brNote("Opening " + u + " — if the window stays blank, that site refuses to be shown inside another page (its own rule, which EarthNET respects). Search it with Magic instead, or use Open in a new tab.");
   }
-  $("br-go").addEventListener("click", function () { browse(brUrl.value); });
-  brUrl.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { browse(brUrl.value); } });
+  function looksLikeAddress(u) {
+    return !/\s/.test(u) && (/^https?:\/\//i.test(u) || /\.[a-z]{2,}([\/?#]|$)/i.test(u));
+  }
+  function brGo() {
+    var u = String(brUrl.value || "").trim();
+    if (!u) { return; }
+    if (looksLikeAddress(u)) { browse(u); } else { brSearch(u); }
+  }
+  function brCard(o) {
+    var h = "<div style=\"border:1px solid var(--line);padding:10px 12px;margin:0 0 10px;background:rgba(127,127,127,.05)\">";
+    h += "<p style=\"margin:0 0 4px\"><strong>" + esc(o.title) + "</strong></p>";
+    if (o.snippet) { h += "<p class=\"small\" style=\"margin:0 0 6px\">" + esc(o.snippet) + "</p>"; }
+    h += "<p class=\"small\" style=\"margin:0\">" + esc(o.source) + " ";
+    if (o.wiki) { h += "<button class=\"btn ghost\" type=\"button\" data-brread=\"" + esc(o.wiki) + "\">Read here</button> "; }
+    if (o.url) { h += "<button class=\"btn ghost\" type=\"button\" data-brvisit=\"" + esc(o.url) + "\">Open the page</button> <a href=\"" + esc(o.url) + "\" target=\"_blank\" rel=\"noopener\">New tab</a>"; }
+    return h + "</p></div>";
+  }
+  function brRender() {
+    if (!brResults) { return; }
+    if (!brCards.length) {
+      brResults.innerHTML = "<p class=\"small\">Magic searched the clean web and found nothing clean to bring back on that yet. Try other words — or ask Magic on the dashboard.</p>";
+      return;
+    }
+    brResults.innerHTML = "<p class=\"learn-label\" style=\"font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 10px\">Magic · American Super Intelligence Search</p>" + brCards.map(brCard).join("");
+    brResults.querySelectorAll("[data-brread]").forEach(function (b) {
+      b.addEventListener("click", function () { brReadWiki(b.getAttribute("data-brread")); });
+    });
+    brResults.querySelectorAll("[data-brvisit]").forEach(function (b) {
+      b.addEventListener("click", function () { browse(b.getAttribute("data-brvisit")); });
+    });
+    brResults.scrollTop = 0;
+  }
+  function brSearch(q) {
+    if (!brResults) { return; }
+    brResults.hidden = false;
+    brResults.innerHTML = "<p class=\"small\">Magic is searching the clean web&hellip;</p>";
+    brNote("Magic American Super Intelligence Search — the clean web, screened, scrolled, and on the record.");
+    brCards = [];
+    var pending = 3;
+    function done() { pending -= 1; if (pending <= 0) { brRender(); } }
+    /* the house's own news desk */
+    fetch("data/news.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+      var list = (d && d.stories) ? d.stories : d, terms = q.toLowerCase().split(/\s+/), hits = [];
+      (list || []).forEach(function (s) {
+        var hay = ((s.title || "") + " " + (s.dek || "") + " " + ((s.body || []).join(" "))).toLowerCase(), score = 0;
+        terms.forEach(function (t) { if (t.length > 2 && hay.indexOf(t) !== -1) { score += 1; } });
+        if (score >= Math.min(2, terms.length)) { hits.push(s); }
+      });
+      hits.slice(0, 3).forEach(function (s) {
+        var snip = s.dek || ((s.body || [])[0] || "");
+        if (snip && !cleanHit(snip)) { brCards.push({ title: s.title, snippet: snip, source: "United World Earth — the house news desk", url: "https://unitedworldearth.com/news.html" }); }
+      });
+      done();
+    }).catch(done);
+    /* the open answer rail */
+    fetch("https://api.duckduckgo.com/?q=" + encodeURIComponent(q) + "&format=json&no_html=1&skip_disambig=1").then(function (r) { return r.json(); }).then(function (d) {
+      var tx = d.AbstractText || "";
+      if (tx && !cleanHit(tx)) {
+        brCards.unshift({ title: d.Heading || q, snippet: tx, source: "The clean web — instant answer" + (d.AbstractSource ? " (" + d.AbstractSource + ")" : ""), url: d.AbstractURL || "" });
+      }
+      done();
+    }).catch(done);
+    /* Wikipedia — knowledge that reads in full, right here */
+    fetch("https://en.wikipedia.org/w/api.php?action=opensearch&search=" + encodeURIComponent(q) + "&limit=8&namespace=0&format=json&origin=*").then(function (r) { return r.json(); }).then(function (d) {
+      var titles = d[1] || [], descs = d[2] || [], urls = d[3] || [], i;
+      for (i = 0; i < titles.length; i++) {
+        if (descs[i] && cleanHit(descs[i])) { continue; }
+        brCards.push({ title: titles[i], snippet: descs[i] || "", source: "Wikipedia — knowledge, read in full here", wiki: titles[i], url: urls[i] });
+      }
+      done();
+    }).catch(done);
+  }
+  function brReadWiki(title) {
+    if (!brResults) { return; }
+    brResults.innerHTML = "<p class=\"small\">Magic is bringing the article in&hellip;</p>";
+    fetch("https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&origin=*&titles=" + encodeURIComponent(title)).then(function (r) { return r.json(); }).then(function (d) {
+      var pages = (d.query && d.query.pages) || {}, key = Object.keys(pages)[0], page = pages[key] || {}, text = page.extract || "";
+      if (!text) { brResults.innerHTML = "<p class=\"small\">That article would not open. <button class=\"btn ghost\" type=\"button\" id=\"br-back\">Back to results</button></p>"; }
+      else if (cleanHit(text.slice(0, 4000))) { brResults.innerHTML = "<p class=\"small\">The Clean Screen held that article back. <button class=\"btn ghost\" type=\"button\" id=\"br-back\">Back to results</button></p>"; }
+      else {
+        var paras = text.split(/\n+/).filter(function (p) { return p.trim().length > 1; }).slice(0, 60);
+        brResults.innerHTML = "<p style=\"margin:0 0 6px\"><button class=\"btn ghost\" type=\"button\" id=\"br-back\">&larr; Back to results</button></p><h3 style=\"margin:6px 0\">" + esc(page.title || title) + "</h3><p class=\"small\" style=\"margin:0 0 10px\">From Wikipedia, through the Magic American Super Intelligence Search Engine — screened by the Clean Screen. <a href=\"https://en.wikipedia.org/wiki/" + encodeURIComponent(page.title || title) + "\" target=\"_blank\" rel=\"noopener\">Open at Wikipedia</a></p>" + paras.map(function (p) { return "<p style=\"line-height:1.65\">" + esc(p) + "</p>"; }).join("");
+      }
+      var back = $("br-back");
+      if (back) { back.addEventListener("click", brRender); }
+      brResults.scrollTop = 0;
+    }).catch(function () {
+      brResults.innerHTML = "<p class=\"small\">That article would not open. <button class=\"btn ghost\" type=\"button\" id=\"br-back\">Back to results</button></p>";
+      var back = $("br-back");
+      if (back) { back.addEventListener("click", brRender); }
+    });
+  }
+
+  $("br-go").addEventListener("click", brGo);
+  brUrl.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { brGo(); } });
   document.querySelectorAll("[data-browse]").forEach(function (b) {
     b.addEventListener("click", function () { browse(b.getAttribute("data-browse")); });
   });
