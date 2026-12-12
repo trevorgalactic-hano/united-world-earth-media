@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TNT OS 1.1.0 — United World Earth Media</title>
+<title>TNT OS 1.2.0 — United World Earth Media</title>
 <meta name="description" content="United World Earth Media: the viewing theater of United World Earth and the home of the United World Earth Animation Studio — the hourly newscast, the Instruments of Peace gallery, and films in production.">
 <link rel="stylesheet" href="assets/style.css">
 <style>
@@ -43,7 +43,7 @@ audio{width:100%;margin:10px 0}
 <main class="wrap">
 
 
-  <p class="kicker gold">TNT OS · V 1.1.0 · EarthNET · Totally New Technologies</p>
+  <p class="kicker gold">TNT OS · V 1.2.0 · EarthNET · Totally New Technologies</p>
   <h1>TNT OS</h1>
   <p class="lede"><strong>TNT OS</strong> — the Totally New Technologies operating system, running on <strong>EarthNET</strong>, a clean internet. Open to everyone, built for United World Earth. One dashboard and seven professional programs: <strong>Browser</strong> for the internet, <strong>Read</strong> for the news, <strong>Write</strong> for your words, <strong>Draw</strong> for pictures, <strong>Program</strong> for code, <strong>Magic</strong> the assistant, and the <strong>Tuner</strong> for radio and TV. Your works are saved on your own device. Everything on EarthNET is on the record, and everyone here is protected.</p>
 
@@ -84,9 +84,11 @@ audio{width:100%;margin:10px 0}
 
   <div class="panel" id="os-shell">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0">TNT OS · V 1.1.0 · Dashboard <span class="os-dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-b"></i></span></p>
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0">TNT OS · V 1.2.0 · Dashboard <span class="os-dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-b"></i></span></p>
       <p class="small" id="os-clock" style="margin:0"></p>
     </div>
+
+    <p class="small" style="margin:10px 0 0">Totally New Technologies — to inspire the future, today and tomorrow, for a United World Earth.</p>
 
     <div id="os-home">
       <div class="os-grid">
@@ -224,6 +226,7 @@ audio{width:100%;margin:10px 0}
       <video id="tn-video" controls playsinline preload="none" poster="assets/logo-emblem.webp" style="width:100%;border:1px solid var(--panel-line);background:#000" src="https://media.unitedworldearth.com/films/UWE-ANIMATIONS-1-COLOR.mp4"></video>
       <p class="small" id="tn-tv-label">Now tuned: Instruments of Peace — in Color, the studio&rsquo;s own film.</p>
     </div>
+    <p class="small" style="border-top:1px solid #333;margin-top:14px;padding-top:10px"><strong>TNT OS is an open source operating system</strong> — its code lives in the open, in the United World Earth repositories, for anyone to read and learn from. And EarthNET is a clean internet: illicit talk, language, and images are blocked at these doors.</p>
   </div>
 
   <div class="panel">
@@ -347,6 +350,7 @@ audio{width:100%;margin:10px 0}
     });
   }
   $("wr-save").addEventListener("click", function () {
+    if (cleanHit(wrTitle.value + " " + wrBody.value)) { wrStatus.textContent = blockedMsg(); return; }
     var t = wrTitle.value.trim();
     if (!t) { wrStatus.textContent = "Give the piece a title first, so it can be filed."; return; }
     var all = writings();
@@ -357,6 +361,7 @@ audio{width:100%;margin:10px 0}
     renderWorks();
   });
   $("wr-download").addEventListener("click", function () {
+    if (cleanHit(wrTitle.value + " " + wrBody.value)) { wrStatus.textContent = blockedMsg(); return; }
     var blob = new Blob([(wrTitle.value.trim() ? wrTitle.value.trim() + "\n\n" : "") + wrBody.value], { type: "text/plain" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -451,6 +456,7 @@ audio{width:100%;margin:10px 0}
   function mgAsk() {
     var q = mgQ.value.trim();
     if (!q) { return; }
+    if (cleanHit(q)) { mgSay("Magic", "That is blocked here — EarthNET is a clean internet, and illicit talk and language do not ride these wires. Ask me something clean, and I will answer gladly."); mgQ.value = ""; return; }
     mgSay("You", q);
     mgSay("Magic", mgAnswer(q));
     mgQ.value = "";
@@ -508,6 +514,7 @@ audio{width:100%;margin:10px 0}
   }
   function drvSave(kind, title, content, statusEl) {
     title = String(title || "").trim();
+    if (cleanHit(title + " " + content)) { if (statusEl) { statusEl.textContent = blockedMsg(); } return; }
     if (!title) { if (statusEl) { statusEl.textContent = "Give it a title first, so the Drive can file it."; } return; }
     drvReady().then(function (email) {
       if (!drv || !email) { if (statusEl) { statusEl.textContent = "The Drive stands under your member account — sign in (menu, top of the page), then save again."; } return; }
@@ -549,6 +556,7 @@ audio{width:100%;margin:10px 0}
   var pgSaveBtn = $("pg-save");
   if (pgSaveBtn) {
     pgSaveBtn.addEventListener("click", function () {
+      if (cleanHit(pgCode.value)) { $("pg-status").textContent = blockedMsg(); return; }
       var blob = new Blob([pgCode.value], { type: "text/html" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -571,6 +579,18 @@ audio{width:100%;margin:10px 0}
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
     });
   }
+  /* ---------- The Clean Screen — illicit talk and language are blocked ---------- */
+  var BLOCK_WORDS = ["bitch", "bastard", "whore", "slut", "pornography", "nigger", "nigga", "faggot", "rape", "rapist", "molest", "molester", "pedophile", "paedophile", "dick", "cock", "pussy", "vagina", "penis", "erotic", "orgasm", "incest", "bestiality", "shit", "piss", "nude", "naked", "xxx"];
+  var BLOCK_STEMS = ["fuck", "porn", "masturbat", "shit"];
+  function cleanHit(text) {
+    var s = String(text || "").toLowerCase();
+    for (var i = 0; i < BLOCK_STEMS.length; i++) { if (s.indexOf(BLOCK_STEMS[i]) !== -1) { return true; } }
+    for (var j = 0; j < BLOCK_WORDS.length; j++) {
+      if (new RegExp("\\b" + BLOCK_WORDS[j] + "\\b").test(s)) { return true; }
+    }
+    return false;
+  }
+  function blockedMsg() { return "Blocked by the Clean Screen — EarthNET is a clean internet: no illicit talk or language rides these wires. Please reword it, and save again."; }
 })();
 
 </script>
