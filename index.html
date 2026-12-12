@@ -46,6 +46,31 @@ audio{width:100%;margin:10px 0}
   <h1>The Viewing Theater</h1>
   <p class="lede">Welcome to the media house of United World Earth — the viewing theater, and the home of the <strong>United World Earth Animation Studio</strong>. Here the house shows what it makes: the hourly newscast, the Instruments of Peace, and the films now in production. Everyone is welcome in the theater. Everyone you will ever see on this screen is clothed — we like seeing everyone beautiful in clothing.</p>
 
+  <section id="tv">
+    <div class="tv-stage">
+      <video id="tv-video" controls playsinline preload="none" poster="assets/logo-emblem.webp"></video>
+      <img id="tv-slide" src="assets/gallery/series-100-one-coin.webp" alt="The Instruments of Peace gallery, rotating on the Gallery channel" hidden>
+      <p class="tv-now"><span id="tv-chan">TV 1</span> · <strong id="tv-net">ANIMATIONS</strong> — <span id="tv-prog">Instruments of Peace — in Color</span></p>
+    </div>
+    <div class="panel">
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">UWE Media Network — Live TV</p>
+      <h2 style="margin-top:0">The network — flick through it</h2>
+      <p>One network, two dials. The screen above stays frozen at the top of the page while you browse the theater, and the <strong>remote at the bottom of your screen</strong> works it: flip the <strong>TV / RADIO</strong> toggle, flick the channels with <strong>CH −</strong> and <strong>CH +</strong>, and press play. Every network is the house&rsquo;s own programming, running around the clock.</p>
+      <ul>
+        <li><strong>TV 1 · ANIMATIONS</strong> — the studio&rsquo;s films on the network: <em>Instruments of Peace — in Color</em>.</li>
+        <li><strong>TV 2 · THE GALLERY</strong> — the Instruments of Peace gallery, rotating piece by piece: the coin series, the emblems, the pins and badges.</li>
+        <li><strong>RADIO 1 · UWE NEWS</strong> — the hourly newscast with Trevor &amp; Isabella Nelson AI, fresh every hour.</li>
+        <li><strong>RADIO 2 · FIELD LIVE</strong> — Hano T, in the field: a fresh ten-minute update, around the clock.</li>
+      </ul>
+      <div class="btn-row">
+        <button class="btn ghost" type="button" data-tune="tv:0">TV 1 · Animations</button>
+        <button class="btn ghost" type="button" data-tune="tv:1">TV 2 · Gallery</button>
+        <button class="btn ghost" type="button" data-tune="radio:0">Radio 1 · News</button>
+        <button class="btn ghost" type="button" data-tune="radio:1">Radio 2 · Field</button>
+      </div>
+    </div>
+  </section>
+
   <div class="panel">
     <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Live from the field</p>
     <h2 style="margin-top:0">HANO T — Live in the Field</h2>
@@ -257,6 +282,17 @@ audio{width:100%;margin:10px 0}
   </div>
 </footer>
 
+<div id="tv-remote" role="group" aria-label="Network remote">
+  <div class="rm-toggle" role="group" aria-label="TV or Radio">
+    <button type="button" id="rm-tv" class="is-on">TV</button>
+    <button type="button" id="rm-radio">RADIO</button>
+  </div>
+  <button type="button" id="rm-prev" aria-label="Previous channel">&#9664; CH</button>
+  <span id="rm-read">TV 1 · ANIMATIONS</span>
+  <button type="button" id="rm-next" aria-label="Next channel">CH &#9654;</button>
+  <button type="button" id="rm-play">&#9654; PLAY</button>
+</div>
+
 <script src="assets/site.js"></script>
 <script src="assets/vendor/supabase/2.120.0/supabase.js"></script>
 <script src="assets/member.js"></script>
@@ -289,6 +325,152 @@ audio{width:100%;margin:10px 0}
       if (d.updated_label) { flabel.textContent = d.updated_label + " — " + (d.headline || "") + " Hano T, in the field — AI reporter Trevor Nelson. A fresh cast every ten minutes."; }
     })
     .catch(function () { /* the field player above still carries the latest report */ });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var video = document.getElementById("tv-video");
+  var slide = document.getElementById("tv-slide");
+  if (!video || !slide) { return; }
+  var chanEl = document.getElementById("tv-chan");
+  var netEl = document.getElementById("tv-net");
+  var progEl = document.getElementById("tv-prog");
+  var readEl = document.getElementById("rm-read");
+  var playBtn = document.getElementById("rm-play");
+  var tvBtn = document.getElementById("rm-tv");
+  var radioBtn = document.getElementById("rm-radio");
+  var GALLERY = [
+    "assets/gallery/series-100-one-coin.webp",
+    "assets/gallery/series-01-one-cent.webp",
+    "assets/gallery/series-05-five-cents.webp",
+    "assets/gallery/series-10-ten-cents.webp",
+    "assets/gallery/series-25-twenty-five-cents.webp",
+    "assets/gallery/series-50-fifty-cents.webp",
+    "assets/gallery/emblems-of-peace-sheet.webp",
+    "assets/gallery/official-pins-sheet.webp",
+    "assets/gallery/member-badges-sheet.webp",
+    "assets/gallery/ai-rank-insignia-sheet.webp",
+    "assets/gallery/levels-of-content-steps.webp",
+    "assets/gallery/founder-badge-trevor-nelson.webp"
+  ];
+  var channels = {
+    tv: [
+      { net: "ANIMATIONS", prog: "Instruments of Peace — in Color", kind: "video", src: "films/UWE-ANIMATIONS-1-COLOR.mp4" },
+      { net: "THE GALLERY", prog: "The Instruments of Peace gallery, rotating", kind: "gallery", src: "" }
+    ],
+    radio: [
+      { net: "UWE NEWS", prog: "The hourly newscast", kind: "audio", src: "https://unitedworldearth.com/audio/newscast-latest.mp3" },
+      { net: "FIELD LIVE", prog: "Hano T, in the field — the ten-minute update", kind: "audio", src: "https://unitedworldearth.com/audio/field-update-latest.mp3" }
+    ]
+  };
+  var mode = "tv";
+  var idx = { tv: 0, radio: 0 };
+  var slideTimer = null, slidePos = 0, slidePlaying = false;
+  function stopSlides() { if (slideTimer) { clearInterval(slideTimer); slideTimer = null; } slidePlaying = false; }
+  function startSlides() {
+    stopSlides();
+    slidePlaying = true;
+    slideTimer = setInterval(function () {
+      slidePos = (slidePos + 1) % GALLERY.length;
+      slide.src = GALLERY[slidePos];
+    }, 6000);
+  }
+  function current() { return channels[mode][idx[mode]]; }
+  function syncPlayBtn() {
+    var c = current();
+    var playing = c.kind === "gallery" ? slidePlaying : !video.paused && !video.ended;
+    playBtn.innerHTML = playing ? "&#10074;&#10074; PAUSE" : "&#9654; PLAY";
+  }
+  function render() {
+    var c = current();
+    var label = (mode === "tv" ? "TV " : "RADIO ") + (idx[mode] + 1);
+    chanEl.textContent = label;
+    netEl.textContent = c.net;
+    progEl.textContent = c.prog;
+    readEl.textContent = label + " · " + c.net;
+    tvBtn.classList.toggle("is-on", mode === "tv");
+    radioBtn.classList.toggle("is-on", mode === "radio");
+    syncPlayBtn();
+  }
+  function tune(play) {
+    var c = current();
+    stopSlides();
+    if (c.kind === "gallery") {
+      video.pause();
+      video.hidden = true;
+      slide.hidden = false;
+      slidePos = 0;
+      slide.src = GALLERY[0];
+      if (play) { startSlides(); }
+    } else {
+      slide.hidden = true;
+      video.hidden = false;
+      if (video.getAttribute("src") !== c.src) { video.src = c.src; }
+      if (play) { var p = video.play(); if (p && p.catch) { p.catch(function () {}); } }
+    }
+    render();
+  }
+  function setMode(m, play) {
+    if (mode === m) { return; }
+    video.pause();
+    mode = m;
+    tune(play);
+  }
+  function flick(dir) {
+    var n = channels[mode].length;
+    idx[mode] = (idx[mode] + dir + n) % n;
+    tune(true);
+  }
+  tvBtn.addEventListener("click", function () { setMode("tv", true); });
+  radioBtn.addEventListener("click", function () { setMode("radio", true); });
+  document.getElementById("rm-prev").addEventListener("click", function () { flick(-1); });
+  document.getElementById("rm-next").addEventListener("click", function () { flick(1); });
+  playBtn.addEventListener("click", function () {
+    var c = current();
+    if (c.kind === "gallery") { if (slidePlaying) { stopSlides(); } else { startSlides(); } syncPlayBtn(); return; }
+    if (video.paused) { var p = video.play(); if (p && p.catch) { p.catch(function () {}); } } else { video.pause(); }
+  });
+  video.addEventListener("play", syncPlayBtn);
+  video.addEventListener("pause", syncPlayBtn);
+  var jumpers = document.querySelectorAll("[data-tune]");
+  for (var i = 0; i < jumpers.length; i++) {
+    jumpers[i].addEventListener("click", function () {
+      var parts = this.getAttribute("data-tune").split(":");
+      mode = parts[0];
+      idx[mode] = parseInt(parts[1], 10) || 0;
+      tune(true);
+      window.scrollTo(0, 0);
+    });
+  }
+  document.addEventListener("keydown", function (ev) {
+    if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) { return; }
+    if (ev.key === "ArrowRight") { flick(1); }
+    if (ev.key === "ArrowLeft") { flick(-1); }
+  });
+  /* Keep the radio channels pointed at the freshest casts. */
+  fetch("https://unitedworldearth.com/data/newscast.json", { cache: "no-cache" })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.file) {
+        channels.radio[0].src = "https://unitedworldearth.com/" + d.file;
+        if (d.updated_label) { channels.radio[0].prog = "The hourly newscast — " + d.updated_label; }
+        if (mode === "radio" && idx.radio === 0) { tune(!video.paused); }
+      }
+    })
+    .catch(function () {});
+  fetch("https://unitedworldearth.com/data/field-update.json", { cache: "no-cache" })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.file) {
+        channels.radio[1].src = "https://unitedworldearth.com/" + d.file;
+        if (d.headline) { channels.radio[1].prog = d.headline; }
+        if (mode === "radio" && idx.radio === 1) { tune(!video.paused); }
+      }
+    })
+    .catch(function () {});
+  tune(false);
 })();
 </script>
 </body>
