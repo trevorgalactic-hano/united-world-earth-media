@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TNT OS 1.3.4 — United World Earth Media</title>
+<title>The Desk — Operations System Dashboard (OSD) · United World Earth Media</title>
 <meta name="description" content="United World Earth Media: the viewing theater of United World Earth and the home of the United World Earth Animation Studio — the hourly newscast, the Instruments of Peace gallery, and films in production.">
 <link rel="stylesheet" href="assets/style.css">
 <style>
@@ -43,9 +43,9 @@ audio{width:100%;margin:10px 0}
 <main class="wrap">
 
 
-  <p class="kicker gold">TNT OS · V 1.4.1 · EarthNET · Totally New Technologies</p>
-  <h1>TNT OS</h1>
-  <p class="lede"><strong>TNT OS</strong> — the Totally New Technologies operating system, running on <strong>EarthNET</strong>, a clean internet. Open to everyone, built for United World Earth. One dashboard and seven professional programs: <strong>Browser</strong> for the internet, <strong>Read</strong> for the news, <strong>Write</strong> for your words, <strong>Draw</strong> for pictures, <strong>Program</strong> for code, <strong>Magic</strong> the Super Infinite Intelligence, and the <strong>Tuner</strong> for radio and TV. Your works are saved on your own device. Everything on EarthNET is on the record, and everyone here is protected.</p>
+  <p class="kicker gold">THE DESK · V 1.4.2 · Operations System Dashboard (OSD) · EarthNET · Totally New Technologies</p>
+  <h1>The Desk</h1>
+  <p class="lede"><strong>The Desk</strong> — the Operations System Dashboard (OSD) of TNT OS, the Totally New Technologies operating system, running on <strong>EarthNET</strong>, a clean internet. Open to everyone, built for United World Earth. One dashboard and seven professional programs: <strong>Browser</strong> for the internet, <strong>Read</strong> for the news, <strong>Write</strong> for your words, <strong>Draw</strong> for pictures, <strong>Program</strong> for code, <strong>Magic</strong> the Super Infinite Intelligence, and the <strong>Tuner</strong> for radio and TV. Your works are saved on your own device. Everything on EarthNET is on the record, and everyone here is protected.</p>
 
   <style>
     .os-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
@@ -87,34 +87,25 @@ audio{width:100%;margin:10px 0}
   .os-tile-logo{width:46px;height:46px;display:block;margin-bottom:8px}
   body.uwe-mintpad #os-shell{top:42px}
   @media (max-width:640px){body.uwe-mintpad #os-shell{top:31px}}
-  #os-boot{background:#000 url("https://unitedworldearth.com/assets/starfield.webp") center/cover no-repeat;position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}
+  #os-boot{background:#000;position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease;overflow:hidden}
   #os-boot.boot-done{opacity:0;pointer-events:none}
-  #boot-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:2}
-  .boot-stage{text-align:center;position:relative;z-index:1}
-  .boot-wand{animation:boot-wand .9s ease both;transform-origin:30% 80%}
-  .boot-inf{font-size:64px;line-height:1.1;color:#C9A227;text-shadow:0 0 26px rgba(201,162,39,.75);animation:boot-inf .8s ease .45s both}
-  .boot-word{margin-top:10px;font-size:13px;letter-spacing:.42em;color:#fff;animation:boot-inf .8s ease .6s both}
-  .boot-sp{opacity:0;animation:boot-sp .7s ease .35s both}
-  .boot-sp.s2{animation-delay:.5s}
-  .boot-sp.s3{animation-delay:.65s}
-  @keyframes boot-wand{0%{transform:rotate(-16deg) translateY(10px);opacity:0}55%{opacity:1}100%{transform:rotate(6deg) translateY(0)}}
-  @keyframes boot-inf{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:scale(1)}}
-  @keyframes boot-sp{0%{opacity:0}40%{opacity:1}100%{opacity:.9}}
-  @keyframes boot-out{to{opacity:0;visibility:hidden}}
-  @media (prefers-reduced-motion: reduce){#os-boot{animation-duration:.01s;animation-delay:.05s}}
+  #boot-stars{position:absolute;inset:0;width:100%;height:100%}
+  .boot-stage{text-align:center;position:relative;z-index:1;opacity:0}
+  .boot-word{font-size:17px;letter-spacing:.5em;text-indent:.5em;color:#fff}
+  .boot-sub{margin-top:10px;font-size:11px;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.65)}
 </style>
 
   <div class="panel" id="os-shell">
       <div id="os-boot" aria-hidden="true">
-        <video id="boot-vid" autoplay muted playsinline preload="auto" poster="https://unitedworldearth.com/assets/tntos-opening-poster.webp" src="https://unitedworldearth.com/assets/tntos-opening.mp4"></video>
-        <div class="boot-stage">
-          <div class="boot-inf">&#x267E;&#xFE0E;</div>
-          <div class="boot-word">TNT OS</div>
+        <canvas id="boot-stars"></canvas>
+        <div class="boot-stage" id="boot-stage">
+          <div class="boot-word">DESK</div>
+          <div class="boot-sub">OPERATIONS SYSTEM DASHBOARD \u00B7 OSD</div>
         </div>
       </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px">
-      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0">TNT OS · V 1.4.1 · Dashboard <span class="os-dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-b"></i></span></p>
-      <p class="small" style="margin:0"><a id="os-exit" href="https://media.unitedworldearth.com/" style="color:#fff;text-decoration:none;border:1px solid #6ea8ff;border-radius:999px;padding:2px 12px">Leave the OS</a></p>
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0">DESK · V 1.4.2 · Operations System Dashboard (OSD) <span class="os-dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-b"></i></span></p>
+      <p class="small" style="margin:0"><a id="os-exit" href="https://media.unitedworldearth.com/" style="color:#fff;text-decoration:none;border:1px solid #6ea8ff;border-radius:999px;padding:2px 12px">Leave the Desk</a></p>
       <p class="small" id="os-clock" style="margin:0"></p>
     </div>
 
@@ -747,16 +738,34 @@ audio{width:100%;margin:10px 0}
         mgSay("Magic", "The clean web did not answer just now. Ask me about the house — the coin, EarthNET, TNT OS, the news — and I will answer from what I have been taught.");
       });
   }  var bootEl = document.getElementById("os-boot");
-  var bootVid = document.getElementById("boot-vid");
   function endBoot(){ if (!bootEl) { return; } var b = bootEl; bootEl = null; b.classList.add("boot-done"); setTimeout(function(){ b.remove(); }, 700); }
   if (bootEl) {
     bootEl.addEventListener("click", endBoot);
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { if (bootVid) { bootVid.remove(); } setTimeout(endBoot, 500); }
-    else if (bootVid) {
-      bootVid.addEventListener("ended", endBoot);
-      bootVid.addEventListener("error", function(){ bootVid.remove(); setTimeout(endBoot, 2100); }, true);
-      setTimeout(endBoot, 9200);
-    } else { setTimeout(endBoot, 2300); }
+    var bCan = document.getElementById("boot-stars"), bStage = document.getElementById("boot-stage");
+    var reduceBoot = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceBoot || !bCan || !bCan.getContext) { setTimeout(endBoot, reduceBoot ? 400 : 1200); }
+    else {
+      var btx = bCan.getContext("2d"), bW = 0, bH = 0, bStars = [], bi;
+      var bDPR = Math.min(window.devicePixelRatio || 1, 2);
+      function bSize(){ var r = bootEl.getBoundingClientRect(); bW = r.width; bH = r.height; bCan.width = bW * bDPR; bCan.height = bH * bDPR; btx.setTransform(bDPR, 0, 0, bDPR, 0, 0); }
+      bSize();
+      for (bi = 0; bi < 190; bi++) { bStars.push({ x: Math.random(), y: Math.random(), r: 0.4 + Math.random() * 1.3, warm: Math.random() < 0.14 }); }
+      var bT0 = null;
+      function bDraw(ts) {
+        if (!bootEl) { return; }
+        if (!bT0) { bT0 = ts; }
+        var el = (ts - bT0) / 1000;
+        var f = Math.min(Math.max((el - 0.25) / 2.0, 0), 1); f = f * f * (3 - 2 * f);
+        btx.fillStyle = "#000"; btx.fillRect(0, 0, bW, bH);
+        for (var j = 0; j < bStars.length; j++) { var s = bStars[j]; btx.beginPath(); btx.arc(s.x * bW, s.y * bH, s.r, 0, Math.PI * 2); btx.fillStyle = s.warm ? "rgba(255,214,150,.9)" : "rgba(255,255,255,.9)"; btx.fill(); }
+        bCan.style.filter = "blur(" + (14 * (1 - f)).toFixed(1) + "px)";
+        bCan.style.transform = "scale(" + (1.05 - 0.05 * f).toFixed(3) + ")";
+        if (bStage) { bStage.style.opacity = Math.min(Math.max((f - 0.45) / 0.55, 0), 1).toFixed(2); }
+        if (el < 2.6) { requestAnimationFrame(bDraw); } else { endBoot(); }
+      }
+      requestAnimationFrame(bDraw);
+      setTimeout(endBoot, 4200);
+    }
   }
 })();
 
