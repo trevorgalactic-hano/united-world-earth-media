@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TNT OS — United World Earth Media</title>
+<title>TNT OS 1.1.0 — United World Earth Media</title>
 <meta name="description" content="United World Earth Media: the viewing theater of United World Earth and the home of the United World Earth Animation Studio — the hourly newscast, the Instruments of Peace gallery, and films in production.">
 <link rel="stylesheet" href="assets/style.css">
 <style>
@@ -43,7 +43,7 @@ audio{width:100%;margin:10px 0}
 <main class="wrap">
 
 
-  <p class="kicker gold">TNT OS · V 1.0.0 · EarthNET · Totally New Technologies</p>
+  <p class="kicker gold">TNT OS · V 1.1.0 · EarthNET · Totally New Technologies</p>
   <h1>TNT OS</h1>
   <p class="lede"><strong>TNT OS</strong> — the Totally New Technologies operating system, running on <strong>EarthNET</strong>, a clean internet. Open to everyone, built for United World Earth. One dashboard and seven professional programs: <strong>Browser</strong> for the internet, <strong>Read</strong> for the news, <strong>Write</strong> for your words, <strong>Draw</strong> for pictures, <strong>Program</strong> for code, <strong>Magic</strong> the assistant, and the <strong>Tuner</strong> for radio and TV. Your works are saved on your own device. Everything on EarthNET is on the record, and everyone here is protected.</p>
 
@@ -84,7 +84,7 @@ audio{width:100%;margin:10px 0}
 
   <div class="panel" id="os-shell">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0">TNT OS · V 1.0.0 · Dashboard <span class="os-dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-b"></i></span></p>
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0">TNT OS · V 1.1.0 · Dashboard <span class="os-dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-b"></i></span></p>
       <p class="small" id="os-clock" style="margin:0"></p>
     </div>
 
@@ -109,6 +109,8 @@ audio{width:100%;margin:10px 0}
         <a class="btn ghost" href="https://global.unitedworldearth.com/">Global</a>
       </div>
       <p class="small" id="os-works" style="margin:12px 0 0;border-top:1px solid #333;padding-top:10px"></p>
+      <div id="os-drive-list"></div>
+      <div class="btn-row" style="margin-top:8px"><button class="btn ghost" type="button" id="os-export">Export all device works (.txt)</button></div>
     </div>
 
     <div class="os-win" id="win-browser" hidden>
@@ -148,6 +150,7 @@ audio{width:100%;margin:10px 0}
       <div class="btn-row">
         <button class="btn" type="button" id="wr-save">Save on this device</button>
         <button class="btn ghost" type="button" id="wr-download">Download .txt</button>
+        <button class="btn ghost" type="button" id="wr-drive">Save to TNT OS Drive</button>
         <button class="btn ghost" type="button" id="wr-clear">New page</button>
       </div>
       <p class="small" id="wr-status" role="alert"></p>
@@ -181,7 +184,10 @@ audio{width:100%;margin:10px 0}
       <div class="btn-row" style="margin:10px 0">
         <button class="btn" type="button" id="pg-run">Run the program</button>
         <button class="btn ghost" type="button" id="pg-example">Reload the example</button>
+        <button class="btn ghost" type="button" id="pg-save">Save code as file</button>
+        <button class="btn ghost" type="button" id="pg-drive">Save to Drive</button>
       </div>
+      <p class="small" id="pg-status" role="alert"></p>
       <iframe class="os-frame" id="pg-frame" title="Program output" sandbox="allow-scripts" style="height:320px"></iframe>
     </div>
     <div class="os-win" id="win-magic" hidden>
@@ -411,7 +417,7 @@ audio{width:100%;margin:10px 0}
   var TEACHINGS = [
     { k: ["coin", "earn", "mine", "mining", "wallet", "uwec", "money"], a: "Coins are earned, never bought. Open your wallet at the Coin door and 100 United World Earth Coins are minted into it, once, as a welcome. After that, stay signed in and present on the site: a block seals every six minutes and pays 10 coins — 100 an hour. Finished Learn workbooks and the day's School work pay 10 coins each, and an article or essay the desk selects pays its writer 10. The doctrine over all of it: earn with knowledge and wisdom." },
     { k: ["earthnet", "clean internet", "censor", "protect"], a: "EarthNET is this house's clean internet, and TNT OS is the operating system that runs on it. Everything here is on the record — what is submitted, published, sent, and earned is written down, so abuse can be traced and removed. Members stand verified until booted out, and booted out is what abuse earns. Women and children are protected by design; viewpoints publish from every side, honestly labeled — harm never publishes." },
-    { k: ["tnt os", "operating system", "tntos", "dashboard"], a: "TNT OS is the Totally New Technologies operating system. Its dashboard carries seven programs — Browser, Read, Write, Draw, Program, Magic, and the Tuner — and it saves your works on your own device. It is taught by this house: it learns how to function, react, and grow as new teaching is added." },
+    { k: ["tnt os", "operating system", "tntos", "dashboard"], a: "TNT OS is the Totally New Technologies operating system. Its dashboard carries seven programs — Browser, Read, Write, Draw, Program, Magic, and the Tuner — and it saves your works — on your own device, and for members on the TNT OS Drive under your own account. It is taught by this house: it learns how to function, react, and grow as new teaching is added." },
     { k: ["writer", "write for", "contributor", "publish my", "intelligence test", "three tests"], a: "Writers are made at the Intelligence Desk. Pass the Three Tests — the Word (join as a member), the Mind (the Intelligence Test), and the Law (the house-law test) — and the Writer's Door opens: send the desk your piece under your own byline. If the desk selects it, it publishes under your name and pays you 10 United World Earth Coins." },
     { k: ["join", "member", "sign up", "account", "sign in"], a: "Joining takes an email and a password — nothing else. One email holds one wallet. Use the Join page, or the sign-in panel when you arrive. Membership is what the wallet, the mining, and the submissions stand on." },
     { k: ["tv", "television", "watch", "theater", "film", "movie", "bunny", "nasa"], a: "The Media Theater runs the UWE Media Network: TV 1 plays the studio's own film, TV 2 rotates the gallery, TV 3 shows Planet Earth through its seasons from NASA — public domain, free for the world — and TV 4 shows Big Buck Bunny, the Blender Foundation's film shared under Creative Commons (CC BY 3.0) and credited on screen. The remote sits at the bottom of the theater page; the Tuner program here carries the same stations." },
@@ -486,6 +492,85 @@ audio{width:100%;margin:10px 0}
       var p = v.play(); if (p && p.catch) { p.catch(function () {}); }
     });
   });
+  /* ---------- TNT OS Drive — works saved to the member's account ---------- */
+  var drv = null, drvEmail = null;
+  function drvReady() {
+    if (drv) { return Promise.resolve(drvEmail); }
+    try {
+      if (!window.supabase) { return Promise.resolve(null); }
+      drv = window.supabase.createClient("https://ybfqhbbpntfsvzkixrmd.supabase.co", "sb_publishable_eql-gimqJiKlIG7jFeb5ew_uw_QuQa1");
+      return drv.auth.getSession().then(function (res) {
+        var s = res && res.data ? res.data.session : null;
+        drvEmail = s && s.user ? s.user.email : null;
+        return drvEmail;
+      }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function drvSave(kind, title, content, statusEl) {
+    title = String(title || "").trim();
+    if (!title) { if (statusEl) { statusEl.textContent = "Give it a title first, so the Drive can file it."; } return; }
+    drvReady().then(function (email) {
+      if (!drv || !email) { if (statusEl) { statusEl.textContent = "The Drive stands under your member account — sign in (menu, top of the page), then save again."; } return; }
+      drv.from("uwe_works").upsert({ email: email, kind: kind, title: title, content: String(content || ""), updated_at: new Date().toISOString() }, { onConflict: "email,kind,title" })
+        .then(function (res) {
+          if (statusEl) { statusEl.textContent = res.error ? "The Drive could not take it just now — your device copy still stands." : "Saved to your TNT OS Drive — '" + title + "' is filed under your account."; }
+          if (!res.error) { drvList(); }
+        });
+    });
+  }
+  function drvList() {
+    var box = $("os-drive-list");
+    if (!box) { return; }
+    drvReady().then(function (email) {
+      if (!drv || !email) { box.innerHTML = ""; return; }
+      drv.from("uwe_works").select("kind,title,content,updated_at").order("updated_at", { ascending: false }).limit(20)
+        .then(function (res) {
+          if (res.error || !res.data) { box.innerHTML = ""; return; }
+          if (!res.data.length) { box.innerHTML = "<p class='small' style='margin:8px 0 0'>Your TNT OS Drive is empty — save a writing or a program to it, and it will be here, under your account, on any device you sign in with.</p>"; return; }
+          box.innerHTML = "<p class='small' style='margin:10px 0 2px'>On your TNT OS Drive:</p>" + res.data.map(function (w, i) {
+            return '<button class="story-link" type="button" data-drv="' + i + '">' + (w.kind === "program" ? "Program" : "Writing") + " · " + esc(w.title) + "</button>";
+          }).join("");
+          box.querySelectorAll("[data-drv]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var w = res.data[parseInt(b.getAttribute("data-drv"), 10)];
+              if (!w) { return; }
+              if (w.kind === "program") { openProg("program"); pgCode.value = w.content || ""; }
+              else { openProg("write"); wrTitle.value = w.title; wrBody.value = w.content || ""; countWords(); }
+            });
+          });
+        });
+    });
+  }
+  drvList();
+  var wrDriveBtn = $("wr-drive");
+  if (wrDriveBtn) { wrDriveBtn.addEventListener("click", function () { drvSave("writing", wrTitle.value, wrBody.value, wrStatus); }); }
+  var pgDriveBtn = $("pg-drive");
+  if (pgDriveBtn) { pgDriveBtn.addEventListener("click", function () { drvSave("program", (pgCode.value.match(/<title>([^<]*)<\/title>/) || [])[1] || "Untitled program", pgCode.value, $("pg-status")); }); }
+  var pgSaveBtn = $("pg-save");
+  if (pgSaveBtn) {
+    pgSaveBtn.addEventListener("click", function () {
+      var blob = new Blob([pgCode.value], { type: "text/html" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "earthnet-program.html";
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    });
+  }
+  var osExport = $("os-export");
+  if (osExport) {
+    osExport.addEventListener("click", function () {
+      var all = writings(), keys = Object.keys(all);
+      if (!keys.length) { return; }
+      var text = keys.map(function (k) { return k + "\n\n" + (all[k].body || "") + "\n\n---\n\n"; }).join("");
+      var blob = new Blob([text], { type: "text/plain" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "tnt-os-works.txt";
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    });
+  }
 })();
 
 </script>
