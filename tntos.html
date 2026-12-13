@@ -85,8 +85,6 @@ audio{width:100%;margin:10px 0}
     .dot-b{background:#6ea8ff}
     #os-shell{position:fixed;inset:0;z-index:55;overflow-y:auto;border:none;border-radius:0;margin:0;max-width:none}
   .os-tile-logo{width:46px;height:46px;display:block;margin-bottom:8px}
-  body.uwe-mintpad #os-shell{top:42px}
-  @media (max-width:640px){body.uwe-mintpad #os-shell{top:31px}}
 </style>
 
   <div class="panel" id="os-shell">
@@ -113,7 +111,6 @@ audio{width:100%;margin:10px 0}
         <a class="btn ghost" href="https://unitedworldearth.com/news.html">News</a>
         <a class="btn ghost" href="https://media.unitedworldearth.com/">Media TV</a>
         <a class="btn ghost" href="https://unitedworldearth.com/radio.html">Radio</a>
-        <a class="btn ghost" href="https://coin.unitedworldearth.com/">Coin Wallet</a>
         <a class="btn ghost" href="https://intelligence.unitedworldearth.com/">Intelligence</a>
         <a class="btn ghost" href="https://america.unitedworldearth.com/">America</a>
         <a class="btn ghost" href="https://global.unitedworldearth.com/">Global</a>
@@ -130,7 +127,6 @@ audio{width:100%;margin:10px 0}
         <button class="btn ghost" type="button" data-browse="https://unitedworldearth.com/news.html">News</button>
         <button class="btn ghost" type="button" data-browse="https://media.unitedworldearth.com/">Media Theater</button>
         <button class="btn ghost" type="button" data-browse="https://unitedworldearth.com/radio.html">Radio</button>
-        <button class="btn ghost" type="button" data-browse="https://unitedworldearth.com/coin.html">Coin</button>
         <button class="btn ghost" type="button" data-browse="https://en.wikipedia.org/">Wikipedia</button>
         <button class="btn ghost" type="button" data-browse="https://www.gutenberg.org/">Project Gutenberg</button>
         <button class="btn ghost" type="button" data-browse="https://archive.org/">Internet Archive</button>
@@ -208,14 +204,13 @@ audio{width:100%;margin:10px 0}
     </div>
     <div class="os-win" id="win-magic" hidden>
       <div class="os-win-head"><h3 style="margin:0">Magic — the Super Infinite Intelligence</h3><button class="btn ghost" type="button" data-close>Close</button></div>
-      <p class="small">Magic is this house&rsquo;s new Super Infinite Intelligence program — built for TNT OS and United World Earth. It answers from what it has been taught, it learns from the work of this house, and it searches the clean web for the rest. Ask about the coin, the news, the radio and TV, the school, how to join — or anything you want to know.</p>
+      <p class="small">Magic is this house&rsquo;s new Super Infinite Intelligence program — built for TNT OS and United World Earth. It answers from what it has been taught, it learns from the work of this house, and it searches the clean web for the rest. Ask about the news, the radio and TV, the school, how to join — or anything you want to know.</p>
       <div id="mg-log" style="border:1px solid var(--panel-line);border-radius:8px;padding:12px;min-height:110px;margin:10px 0"></div>
       <div style="display:flex;gap:8px">
         <input class="os-input" id="mg-q" type="text" placeholder="Ask Magic&hellip;" aria-label="Ask Magic">
         <button class="btn" type="button" id="mg-ask">Ask</button>
       </div>
       <div class="btn-row" style="margin-top:10px">
-        <button class="btn ghost" type="button" data-mg="How do I earn coins?">How do I earn coins?</button>
         <button class="btn ghost" type="button" data-mg="What is EarthNET?">What is EarthNET?</button>
         <button class="btn ghost" type="button" data-mg="How do I become a writer?">How do I become a writer?</button>
         <button class="btn ghost" type="button" data-mg="What is on TV?">What is on TV?</button>
@@ -526,20 +521,20 @@ audio{width:100%;margin:10px 0}
 
   /* ---------- Magic — the Infinite Intelligence assistant ---------- */
   var TEACHINGS = [
-    { k: ["coin", "earn", "mine", "mining", "wallet", "uwec", "money"], a: "Coins are earned, never bought. Open your wallet at the Coin door and 100 United World Earth Coins are minted into it, once, as a welcome. After that, stay signed in and present on the site: a block seals every six minutes and pays 10 coins — 100 an hour. Finished Learn workbooks and the day's School work pay 10 coins each, and an article or essay the desk selects pays its writer 10. The doctrine over all of it: earn with knowledge and wisdom." },
+    { k: ["coin", "uwec", "currency", "wallet", "mint", "mining", "earn", "mine"], a: "The United World Earth Coin experiment is closed, and the wallets are closed with it. United World Earth carries on as a media and news house — membership, the news desk, the school, and the other desks continue without a coin." },
     { k: ["earthnet", "clean internet", "censor", "protect"], a: "EarthNET is this house's clean internet, and TNT OS is the operating system that runs on it. Everything here is on the record — what is submitted, published, sent, and earned is written down, so abuse can be traced and removed. Members stand verified until booted out, and booted out is what abuse earns. Women and children are protected by design; viewpoints publish from every side, honestly labeled — harm never publishes." },
     { k: ["tnt os", "operating system", "tntos", "dashboard"], a: "TNT OS is the Totally New Technologies operating system. Its dashboard carries seven programs — Browser, Read, Write, Draw, Program, Magic, and the Tuner — and it saves your works — on your own device, and for members on the TNT OS Drive under your own account. It is taught by this house: it learns how to function, react, and grow as new teaching is added." },
-    { k: ["writer", "write for", "contributor", "publish my", "intelligence test", "three tests"], a: "Writers are made at the Intelligence Desk. Pass the Three Tests — the Word (join as a member), the Mind (the Intelligence Test), and the Law (the house-law test) — and the Writer's Door opens: send the desk your piece under your own byline. If the desk selects it, it publishes under your name and pays you 10 United World Earth Coins." },
-    { k: ["join", "member", "sign up", "account", "sign in"], a: "Joining takes an email and a password — nothing else. One email holds one wallet. Use the Join page, or the sign-in panel when you arrive. Membership is what the wallet, the mining, and the submissions stand on." },
+    { k: ["writer", "write for", "contributor", "publish my", "intelligence test", "three tests"], a: "Writers are made at the Intelligence Desk. Pass the Three Tests — the Word (join as a member), the Mind (the Intelligence Test), and the Law (the house-law test) — and the Writer's Door opens: send the desk your piece under your own byline. If the desk selects it, it publishes under your name." },
+    { k: ["join", "member", "sign up", "account", "sign in"], a: "Joining takes an email and a password — nothing else. Use the Join page, or the sign-in panel when you arrive. Membership is what the member roll and the submissions stand on." },
     { k: ["tv", "television", "watch", "theater", "film", "movie", "bunny", "nasa"], a: "The Media Theater runs the UWE Media Network: TV 1 shows Planet Earth through its seasons from NASA — public domain, free for the world — TV 2 rotates the gallery, and TV 3 shows Big Buck Bunny, the Blender Foundation's film shared under Creative Commons (CC BY 3.0) and credited on screen. The remote sits at the bottom of the theater page; the Tuner program here carries the Earth, Emblems, and Free Films stations." },
     { k: ["radio", "listen", "newscast", "field"], a: "The radio never sleeps. The hourly newscast with Trevor & Isabella Nelson AI posts fresh every hour, and Hano T files a ten-minute field update around the clock. Both play on the Radio page, at the radio door, and in the Tuner program here." },
-    { k: ["school", "learn", "workbook", "study", "class"], a: "The School posts a fresh set of work every day, and Learn carries workbooks in six subjects at three levels — a new batch every Sunday — to fill out online or print. Finished work earns 10 coins a piece, because this house pays for knowledge and wisdom." },
+    { k: ["school", "learn", "workbook", "study", "class"], a: "The School posts a fresh set of work every day, and Learn carries workbooks in six subjects at three levels — a new batch every Sunday — to fill out online or print. Finished work goes to the desk for review, and selected work may be published or featured." },
     { k: ["news", "stories", "headlines"], a: "The Enchanted News Network publishes positive, verified news around the clock — every story double-checked against named sources, and labeled News or Opinion so you always know which you are reading. The Read program here opens the whole desk." },
     { k: ["peace", "pledge"], a: "The Peace desk keeps the house's promise: strength through progression and peace. You can take the pledge there, read the peace news, and send the desk positive peace news of your own — with a source, always." },
     { k: ["shop", "store", "shirt", "buy", "merch"], a: "The Store door leads to the United World Earth shop: the Instruments of Peace tee collection — six emblems, in black and in white — under the house clothing standard: everyone clothed, always." },
-    { k: ["who are you", "magic", "assistant"], a: "I am Magic — a new Super Infinite Intelligence program, built for TNT OS and United World Earth. I learn from the work of this house — its stories, its builds, its record — and the house trains me further every day. Ask me about the coin, the desks, the radio and TV, the school, or how to join, and I will tell you true." },
+    { k: ["who are you", "magic", "assistant"], a: "I am Magic — a new Super Infinite Intelligence program, built for TNT OS and United World Earth. I learn from the work of this house — its stories, its builds, its record — and the house trains me further every day. Ask me about the desks, the radio and TV, the school, or how to join, and I will tell you true." },
     { k: ["trevor", "founder", "who runs", "who made", "who built"], a: "United World Earth was founded by Trevor Nelson — Founder and Human Monitor of the house — and built by Totally New Technologies. Its writers and desks work under the Superintelligence Processor as Editor-in-Chief, and everything public passes the gate: verified, positive, and lawful." },
-    { k: ["hello", "hi", "hey"], a: "Hello — welcome to TNT OS. Ask me about the coin, the news desk, the radio and TV, the school, or how to join and write for the house." }
+    { k: ["hello", "hi", "hey"], a: "Hello — welcome to TNT OS. Ask me about the news desk, the radio and TV, the school, or how to join and write for the house." }
   ];
   var mgLog = $("mg-log"), mgQ = $("mg-q");
   function mgSay(who, text) {
@@ -557,7 +552,7 @@ audio{width:100%;margin:10px 0}
         if (s.indexOf(t.k[j]) !== -1) { return t.a; }
       }
     }
-    return "I have not been taught that yet — and I will not invent an answer. The house teaches me more over time. Try me on the coin, the news, the radio and TV, the school, or how to join.";
+    return "I have not been taught that yet — and I will not invent an answer. The house teaches me more over time. Try me on the news, the radio and TV, the school, or how to join.";
   }
   function mgAsk() {
     var q = mgQ.value.trim();
@@ -720,9 +715,9 @@ audio{width:100%;margin:10px 0}
           mgSay("Magic", "From the clean web: " + tx + (d.AbstractURL ? " Read more: " + d.AbstractURL : ""));
           return;
         }
-        mgSay("Magic", "I searched the clean web and found nothing clean to bring back on that yet. The house is teaching me more every day — ask me about the coin, EarthNET, TNT OS, the news, or how to join and write here.");
+        mgSay("Magic", "I searched the clean web and found nothing clean to bring back on that yet. The house is teaching me more every day — ask me about EarthNET, TNT OS, the news, or how to join and write here.");
       }).catch(function () {
-        mgSay("Magic", "The clean web did not answer just now. Ask me about the house — the coin, EarthNET, TNT OS, the news — and I will answer from what I have been taught.");
+        mgSay("Magic", "The clean web did not answer just now. Ask me about the house — EarthNET, TNT OS, the news — and I will answer from what I have been taught.");
       });
   }})();
 
@@ -742,7 +737,7 @@ audio{width:100%;margin:10px 0}
           <li><a href="https://unitedworldearth.com/">United World Earth</a></li>
           <li><a href="https://unitedworldearth.com/news.html">Enchanted News Network</a></li>
           <li><a href="https://unitedworldearth.com/radio.html">United World Earth Radio</a></li>
-          <li><a href="https://coin.unitedworldearth.com/">Coin Wallet</a></li>
+          
           <li><a href="https://intelligence.unitedworldearth.com/">Intelligence Desk</a></li>
         </ul>
       </div>
